@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#05080b"/>
+  <defs>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="18" result="b1"/>
+      <feMerge>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#glow)">
+    <rect x="122" y="156" width="104" height="142" rx="40" fill="#00f0ff"/>
+    <rect x="286" y="156" width="104" height="142" rx="40" fill="#00f0ff"/>
+    <circle cx="178" cy="356" r="7" fill="#00e8ff"/>
+    <circle cx="204" cy="356" r="7" fill="#00e8ff"/>
+    <circle cx="230" cy="356" r="7" fill="#00e8ff"/>
+    <circle cx="256" cy="356" r="7" fill="#00e8ff"/>
+    <circle cx="282" cy="356" r="7" fill="#00e8ff"/>
+    <circle cx="308" cy="356" r="7" fill="#00e8ff"/>
+    <circle cx="334" cy="356" r="7" fill="#00e8ff"/>
+  </g>
+</svg>

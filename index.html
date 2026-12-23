@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#05080b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Jarvis Mini" />
+  <meta name="description" content="Jarvis Mini - Bot AI di động với đôi mắt biểu cảm, tương tác giọng nói, loa, video nửa màn hình, bộ nhớ thư mục điện thoại và quản lý mục trò chuyện." />
+  <title>Jarvis Mini • Trợ lý AI Đôi Mắt</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="emotion-neutral">
+  <div id="app" class="app-shell">
+    <!-- Top minimal HUD (faithful to reference screenshot) -->
+    <header class="top-bar" aria-label="Thanh trạng thái">
+      <button id="status-pill" class="status-pill" type="button" title="Xem trạng thái & kết nối">
+        <span id="status-text">Jarvis Mini • AI Online</span>
+      </button>
+
+      <button id="settings-btn" class="gear-btn" type="button" aria-label="Mở cài đặt và điều khiển" title="Cài đặt & điều khiển">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3.2"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Upper / Full Stage: Expressive Glowing Eyes -->
+    <main id="eye-stage" class="eye-stage" role="button" tabindex="0" aria-label="Chạm vào đôi mắt để nói chuyện hoặc tương tác">
+      <h1 class="sr-only">Jarvis Mini - Bot AI Đôi Mắt Biểu Cảm</h1>
+
+      <div id="face-container" class="face-container">
+        <div id="eyes-wrap" class="eyes-wrap">
+          <div class="eye-socket left">
+            <div class="eyelid-top"></div>
+            <div class="eye eye-left">
+              <svg class="eye-heart" viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M16 28s-11.2-6.8-13-14.2C1.7 8.4 5.5 4 10.2 4c2.8 0 4.8 1.5 5.8 3.3C17 5.5 19 4 21.8 4c4.7 0 8.5 4.4 7.2 9.8C27.2 21.2 16 28 16 28z"/>
+              </svg>
+            </div>
+            <div class="eyelid-bottom"></div>
+          </div>
+
+          <div class="eye-socket right">
+            <div class="eyelid-top"></div>
+            <div class="eye eye-right">
+              <svg class="eye-heart" viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M16 28s-11.2-6.8-13-14.2C1.7 8.4 5.5 4 10.2 4c2.8 0 4.8 1.5 5.8 3.3C17 5.5 19 4 21.8 4c4.7 0 8.5 4.4 7.2 9.8C27.2 21.2 16 28 16 28z"/>
+              </svg>
+            </div>
+            <div class="eyelid-bottom"></div>
+          </div>
+        </div>
+
+        <!-- 7 Glowing Cyan Indicator / Waveform Dots -->
+        <div id="voice-dots" class="voice-dots" aria-hidden="true">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+
+        <div id="emotion-badge" class="emotion-badge" aria-live="polite"></div>
+      </div>
+
+      <!-- Subtle bottom caption / mic status (matching screenshot) -->
+      <button id="caption-bar" class="caption-bar" type="button" title="Chạm để mở khung trò chuyện">
+        <span id="status-line">Chạm đôi mắt để nói • Mở ⚙ để điều khiển</span>
+      </button>
+    </main>
+
+    <!-- Bottom Half Split-Screen Video Panel (only visible when camera is ON) -->
+    <section id="video-pane" class="video-pane" aria-label="Khung hình camera tương tác video" hidden>
+      <video id="camera-video" autoplay playsinline muted></video>
+      <canvas id="video-canvas" class="hidden"></canvas>
+      <canvas id="demo-video-canvas" class="demo-video-canvas hidden"></canvas>
+
+      <div id="video-overlay-msg" class="video-overlay-msg" hidden>
+        <p id="video-error-text">Chưa bật được camera.</p>
+        <div class="video-error-actions">
+          <button id="retry-camera-btn" class="mini-pill-btn" type="button">Thử lại</button>
+          <button id="demo-camera-btn" class="mini-pill-btn secondary" type="button">Xem trước nửa dưới</button>
+        </div>
+      </div>
+
+      <div class="video-hud">
+        <span id="video-tag" class="video-tag">Camera trực tiếp</span>
+        <div class="video-actions">
+          <button id="flip-camera-btn" class="vid-btn" type="button" aria-label="Đổi camera trước hoặc sau" title="Đổi camera">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+          </button>
+          <button id="snap-camera-btn" class="vid-btn" type="button" aria-label="Chụp và hỏi bot về khung hình" title="Chụp & phân tích">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </button>
+          <button id="close-camera-btn" class="vid-btn danger" type="button" aria-label="Tắt camera" title="Tắt camera">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Backdrop for Settings Drawer -->
+    <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+
+    <!-- Settings Gear Drawer (ALL controls organized neatly here) -->
+    <aside id="settings-drawer" class="settings-drawer" role="dialog" aria-modal="true" aria-label="Bảng điều khiển và cài đặt Jarvis Mini" hidden>
+      <div class="drawer-header">
+        <div class="drawer-title-group">
+          <div class="mini-eyes" aria-hidden="true"><span></span><span></span></div>
+          <div>
+            <h2>Jarvis Mini</h2>
+            <p id="drawer-subtitle">Trung tâm điều khiển</p>
+          </div>
+        </div>
+        <button id="close-drawer-btn" class="icon-close-btn" type="button" aria-label="Đóng bảng cài đặt">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- Tabs inside Settings Gear -->
+      <nav class="drawer-tabs" role="tablist" aria-label="Mục cài đặt">
+        <button class="tab-btn active" type="button" role="tab" data-tab="controls" aria-selected="true">Điều khiển</button>
+        <button class="tab-btn" type="button" role="tab" data-tab="chats" aria-selected="false">Trò chuyện</button>
+        <button class="tab-btn" type="button" role="tab" data-tab="memory" aria-selected="false">Bộ nhớ</button>
+        <button class="tab-btn" type="button" role="tab" data-tab="web" aria-selected="false">Web &amp; Xuất</button>
+      </nav>
+
+      <div class="drawer-body">
+        <!-- TAB 1: CONTROLS -->
+        <section id="tab-controls" class="tab-panel active" role="tabpanel">
+          <div class="control-grid-2">
+            <button id="toggle-mic-btn" class="action-tile" type="button" aria-pressed="false">
+              <div class="tile-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+              </div>
+              <span class="tile-title">Micrô</span>
+              <span id="mic-state-label" class="tile-state">Đang tắt</span>
+            </button>
+
+            <button id="toggle-camera-btn" class="action-tile" type="button" aria-pressed="false">
+              <div class="tile-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+              </div>
+              <span class="tile-title">Camera Video</span>
+              <span id="camera-state-label" class="tile-state">Đang tắt</span>
+            </button>
+
+            <button id="toggle-speaker-btn" class="action-tile is-on" type="button" aria-pressed="true">
+              <div class="tile-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              </div>
+              <span class="tile-title">Loa đọc</span>
+              <span id="speaker-state-label" class="tile-state">Đang bật</span>
+            </button>
+
+            <button id="toggle-internet-btn" class="action-tile is-on" type="button" aria-pressed="true">
+              <div class="tile-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </div>
+              <span class="tile-title">Internet</span>
+              <span id="internet-state-label" class="tile-state">Đang bật</span>
+            </button>
+          </div>
+
+          <div class="setting-card">
+            <div class="card-row">
+              <span class="card-label">Âm lượng loa</span>
+              <span id="volume-readout" class="value-badge">85%</span>
+            </div>
+            <div class="volume-row">
+              <button id="vol-down-btn" class="step-btn" type="button" aria-label="Giảm âm lượng">−</button>
+              <input id="volume-slider" type="range" min="0" max="100" step="5" value="85" aria-label="Thanh trượt âm lượng" />
+              <button id="vol-up-btn" class="step-btn" type="button" aria-label="Tăng âm lượng">+</button>
+            </div>
+            <div class="card-row compact">
+              <label class="card-label" for="rate-slider">Tốc độ nói</label>
+              <span id="rate-readout" class="value-badge">1.0x</span>
+            </div>
+            <input id="rate-slider" type="range" min="0.7" max="1.5" step="0.05" value="1" aria-label="Tốc độ nói" />
+            <div class="inline-actions">
+              <select id="voice-select" class="input-field" aria-label="Chọn giọng đọc">
+                <option value="">Giọng tiếng Việt mặc định</option>
+              </select>
+              <button id="test-voice-btn" class="btn-secondary" type="button">Thử loa</button>
+            </div>
+          </div>
+
+          <div class="setting-card">
+            <div class="card-row">
+              <span class="card-label">Hỏi nhanh Jarvis</span>
+              <button id="open-chats-shortcut" class="link-btn" type="button">Xem mục chat</button>
+            </div>
+            <form id="quick-ask-form" class="ask-form">
+              <input id="quick-ask-input" class="input-field" type="text" placeholder="Nhập câu hỏi hoặc lệnh..." autocomplete="off" />
+              <button class="btn-primary" type="submit">Gửi</button>
+            </form>
+          </div>
+
+          <div class="setting-card">
+            <div class="card-row">
+              <span class="card-label">Cảm xúc đôi mắt</span>
+              <button id="auto-emotion-btn" class="link-btn" type="button">Tự động</button>
+            </div>
+            <div id="emotion-grid" class="emotion-grid">
+              <button type="button" class="emo-chip active" data-emo="neutral">Bình thường</button>
+              <button type="button" class="emo-chip" data-emo="happy">Vui vẻ</button>
+              <button type="button" class="emo-chip" data-emo="sad">Buồn</button>
+              <button type="button" class="emo-chip" data-emo="surprised">Ngạc nhiên</button>
+              <button type="button" class="emo-chip" data-emo="thinking">Suy nghĩ</button>
+              <button type="button" class="emo-chip" data-emo="angry">Nghiêm</button>
+              <button type="button" class="emo-chip" data-emo="sleepy">Buồn ngủ</button>
+              <button type="button" class="emo-chip" data-emo="love">Yêu thích</button>
+              <button type="button" class="emo-chip" data-emo="listening">Lắng nghe</button>
+              <button type="button" class="emo-chip" data-emo="speaking">Đang nói</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: CONVERSATIONS & SAVED QUESTIONS -->
+        <section id="tab-chats" class="tab-panel" role="tabpanel" hidden>
+          <div id="chat-list-view">
+            <div class="panel-toolbar">
+              <span class="section-meta" id="topics-count-label">1 mục trò chuyện</span>
+              <div class="toolbar-actions">
+                <button id="new-topic-btn" class="btn-primary small" type="button">+ Mục mới</button>
+                <button id="clear-topics-btn" class="btn-danger-ghost small" type="button">Xóa hết</button>
+              </div>
+            </div>
+            <div id="topics-list" class="item-list"></div>
+          </div>
+
+          <div id="chat-detail-view" hidden>
+            <div class="detail-header">
+              <button id="back-to-topics-btn" class="btn-secondary small" type="button">← Danh sách</button>
+              <input id="active-topic-title" class="topic-title-input" type="text" aria-label="Tên mục trò chuyện" />
+              <button id="delete-active-topic-btn" class="icon-danger-btn" type="button" title="Xóa mục trò chuyện này" aria-label="Xóa mục trò chuyện này">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+              </button>
+            </div>
+
+            <div id="messages-list" class="messages-list"></div>
+
+            <form id="chat-send-form" class="chat-input-bar">
+              <button id="chat-mic-btn" class="icon-round-btn" type="button" title="Nói bằng mic" aria-label="Nói bằng mic">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+              </button>
+              <input id="chat-input" class="input-field" type="text" placeholder="Hỏi Jarvis trong mục này..." autocomplete="off" />
+              <button class="btn-primary small" type="submit">Gửi</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- TAB 3: PHONE MEMORY & FOLDERS -->
+        <section id="tab-memory" class="tab-panel" role="tabpanel" hidden>
+          <p class="helper-note">Thêm tệp, thư mục từ bộ nhớ điện thoại hoặc ghi chú nhanh. Nội dung được lưu trực tiếp trên máy (IndexedDB) để Jarvis tra cứu khi trả lời.</p>
+
+          <div class="memory-actions-grid">
+            <button id="add-files-btn" class="btn-secondary" type="button">+ Thêm tệp</button>
+            <button id="add-folder-btn" class="btn-secondary" type="button">+ Thêm thư mục</button>
+            <button id="add-note-toggle-btn" class="btn-primary" type="button">+ Ghi chú</button>
+            <button id="sync-folder-btn" class="btn-secondary" type="button">↻ Cập nhật</button>
+          </div>
+          <input id="file-picker" type="file" multiple hidden accept=".txt,.md,.json,.csv,.html,.css,.js,.py,.xml,.log,.pdf,.png,.jpg,.jpeg,.webp,text/*" />
+          <input id="folder-picker" type="file" webkitdirectory directory multiple hidden />
+
+          <!-- Quick Add Note Form -->
+          <form id="note-form" class="setting-card" hidden>
+            <div class="card-row">
+              <span class="card-label">Thêm nội dung mới</span>
+              <button id="cancel-note-btn" class="link-btn" type="button">Đóng</button>
+            </div>
+            <input id="note-folder-input" class="input-field" type="text" placeholder="Thư mục (vd: Ghi chú cá nhân)" value="Ghi chú cá nhân" />
+            <input id="note-title-input" class="input-field" type="text" placeholder="Tiêu đề nội dung" required />
+            <textarea id="note-content-input" class="input-field textarea" rows="4" placeholder="Nhập nội dung kiến thức, lịch trình, danh sách..." required></textarea>
+            <button class="btn-primary" type="submit">Lưu vào bộ nhớ bot</button>
+          </form>
+
+          <div class="panel-toolbar">
+            <input id="memory-search-input" class="input-field" type="search" placeholder="Tìm trong bộ nhớ máy..." />
+            <button id="clear-memory-btn" class="btn-danger-ghost small" type="button">Xóa hết</button>
+          </div>
+
+          <div id="memory-stats" class="section-meta">0 tệp • 0 thư mục</div>
+          <div id="memory-list" class="item-list"></div>
+
+          <!-- Inline Preview Drawer -->
+          <div id="memory-preview" class="setting-card preview-card" hidden>
+            <div class="card-row">
+              <strong id="preview-title" class="preview-title">Xem trước</strong>
+              <button id="close-preview-btn" class="link-btn" type="button">Đóng</button>
+            </div>
+            <div id="preview-meta" class="section-meta"></div>
+            <pre id="preview-body" class="preview-body"></pre>
+          </div>
+        </section>
+
+        <!-- TAB 4: INTERNET, AI & EXPORT TO HOME SCREEN -->
+        <section id="tab-web" class="tab-panel" role="tabpanel" hidden>
+          <div class="setting-card">
+            <div class="card-row">
+              <div>
+                <div class="card-label">Kết nối Internet</div>
+                <div id="network-status-text" class="section-meta">Trạng thái mạng: Đang kiểm tra...</div>
+              </div>
+              <label class="switch">
+                <input id="internet-switch" type="checkbox" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="toggle-line">
+              <span>Tra cứu Wikipedia tiếng Việt</span>
+              <label class="switch small">
+                <input id="wiki-switch" type="checkbox" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="toggle-line">
+              <span>Lấy thời tiết trực tuyến (Open-Meteo)</span>
+              <label class="switch small">
+                <input id="weather-switch" type="checkbox" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="inline-actions">
+              <label class="sr-only" for="city-select">Thành phố thời tiết</label>
+              <select id="city-select" class="input-field">
+                <option value="21.0285,105.8542,Hà Nội">Thời tiết: Hà Nội</option>
+                <option value="10.8231,106.6297,TP. Hồ Chí Minh">Thời tiết: TP. Hồ Chí Minh</option>
+                <option value="16.0544,108.2022,Đà Nẵng">Thời tiết: Đà Nẵng</option>
+                <option value="20.8449,106.6881,Hải Phòng">Thời tiết: Hải Phòng</option>
+                <option value="10.0452,105.7469,Cần Thơ">Thời tiết: Cần Thơ</option>
+                <option value="16.4637,107.5909,Huế">Thời tiết: Huế</option>
+                <option value="11.9404,108.4583,Đà Lạt">Thời tiết: Đà Lạt</option>
+                <option value="12.2388,109.1967,Nha Trang">Thời tiết: Nha Trang</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="setting-card">
+            <div class="card-row">
+              <span class="card-label">Nguồn thông tin web tùy chỉnh</span>
+            </div>
+            <form id="source-form" class="ask-form">
+              <input id="source-input" class="input-field" type="url" placeholder="https://vi.wikipedia.org/..." required />
+              <button class="btn-secondary small" type="submit">+ Thêm</button>
+            </form>
+            <div id="sources-list" class="item-list compact"></div>
+          </div>
+
+          <div class="setting-card">
+            <div class="card-row">
+              <span class="card-label">AI nâng cao (tùy chọn)</span>
+            </div>
+            <select id="ai-provider-select" class="input-field">
+              <option value="local">Bộ não Jarvis nội bộ + Wikipedia (miễn phí)</option>
+              <option value="gemini">Google Gemini API (cần API Key)</option>
+              <option value="openai">OpenAI / Tương thích OpenAI (cần API Key)</option>
+            </select>
+            <div id="ai-config-fields" class="stack-fields" hidden>
+              <input id="ai-endpoint-input" class="input-field" type="url" placeholder="Endpoint (để trống dùng mặc định)" />
+              <input id="ai-model-input" class="input-field" type="text" placeholder="Model (vd: gemini-2.5-flash hoặc gpt-4o-mini)" />
+              <input id="ai-key-input" class="input-field" type="password" placeholder="API Key (chỉ lưu riêng trên máy này)" autocomplete="off" />
+              <div class="inline-actions">
+                <button id="save-ai-btn" class="btn-primary small" type="button">Lưu cấu hình</button>
+                <button id="clear-ai-btn" class="btn-danger-ghost small" type="button">Xóa key</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="setting-card export-card">
+            <div class="card-row">
+              <span class="card-label">Xuất tạo ra màn hình chính</span>
+            </div>
+            <p class="helper-note">Cài Jarvis Mini như một ứng dụng thực thụ trên màn hình điện thoại (có biểu tượng đôi mắt xanh phát sáng).</p>
+            <div class="stack-actions">
+              <button id="install-pwa-btn" class="btn-primary" type="button">📲 Thêm vào màn hình chính</button>
+              <button id="export-html-btn" class="btn-secondary" type="button">⬇ Tải file HTML độc lập</button>
+              <div class="control-grid-2 compact-gap">
+                <button id="export-backup-btn" class="btn-secondary small" type="button">Xuất sao lưu JSON</button>
+                <button id="import-backup-btn" class="btn-secondary small" type="button">Nhập sao lưu JSON</button>
+              </div>
+              <input id="import-backup-input" type="file" accept=".json,application/json" hidden />
+            </div>
+            <div id="install-guide" class="install-guide">
+              <div><strong>Android (Chrome):</strong> Nhấn menu <code>⋮</code> → <em>Thêm vào màn hình chính</em> / <em>Cài đặt ứng dụng</em>.</div>
+              <div><strong>iPhone (Safari):</strong> Nhấn nút <em>Chia sẻ (□↑)</em> → <em>Thêm vào MH chính</em>.</div>
+              <div class="warn-tip"><strong>Lưu ý Mic &amp; Camera:</strong> Mở qua địa chỉ <code>https://</code> hoặc <code>localhost</code>. Trình duyệt sẽ chặn mic nếu mở bằng đường dẫn <code>content://</code>.</div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- Non-intrusive toast feedback -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,4087 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#05080b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Jarvis Mini" />
+  <meta name="description" content="Jarvis Mini - Bot AI di động với đôi mắt biểu cảm, tương tác giọng nói, loa, video nửa màn hình, bộ nhớ thư mục điện thoại và quản lý mục trò chuyện." />
+  <title>Jarvis Mini • Trợ lý AI Đôi Mắt</title>
+  <link rel="manifest" href="data:application/manifest+json;base64,ewogICJuYW1lIjogIkphcnZpcyBNaW5pIC0gVHLhu6MgbMO9IEFJIMSQw7RpIE3huq90IiwKICAic2hvcnRfbmFtZSI6ICJKYXJ2aXMgTWluaSIsCiAgImRlc2NyaXB0aW9uIjogIkJvdCBBSSBkaSDEkeG7mW5nIHbhu5tpIMSRw7RpIG3huq90IGJp4buDdSBj4bqjbSwgdMawxqFuZyB0w6FjIGdp4buNbmcgbsOzaS9sb2EvdmlkZW8gbuG7rWEgbcOgbiBow6xuaCwgYuG7mSBuaOG7myB0aMawIG3hu6VjIMSRaeG7h24gdGhv4bqhaSB2w6AgcXXhuqNuIGzDvSBt4bulYyB0csOyIGNodXnhu4duLiIsCiAgInN0YXJ0X3VybCI6ICIuL2luZGV4Lmh0bWwiLAogICJzY29wZSI6ICIuLyIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgIm9yaWVudGF0aW9uIjogInBvcnRyYWl0IiwKICAiYmFja2dyb3VuZF9jb2xvciI6ICIjMDUwODBiIiwKICAidGhlbWVfY29sb3IiOiAiIzA1MDgwYiIsCiAgImxhbmciOiAidmkiLAogICJpY29ucyI6IFsKICAgIHsKICAgICAgInNyYyI6ICIuL2ljb25zL2ljb24tMTkyLnBuZyIsCiAgICAgICJzaXplcyI6ICIxOTJ4MTkyIiwKICAgICAgInR5cGUiOiAiaW1hZ2UvcG5nIiwKICAgICAgInB1cnBvc2UiOiAiYW55IgogICAgfSwKICAgIHsKICAgICAgInNyYyI6ICIuL2ljb25zL2ljb24tNTEyLnBuZyIsCiAgICAgICJzaXplcyI6ICI1MTJ4NTEyIiwKICAgICAgInR5cGUiOiAiaW1hZ2UvcG5nIiwKICAgICAgInB1cnBvc2UiOiAiYW55IgogICAgfSwKICAgIHsKICAgICAgInNyYyI6ICIuL2ljb25zL2ljb24tbWFza2FibGUtNTEyLnBuZyIsCiAgICAgICJzaXplcyI6ICI1MTJ4NTEyIiwKICAgICAgInR5cGUiOiAiaW1hZ2UvcG5nIiwKICAgICAgInB1cnBvc2UiOiAibWFza2FibGUiCiAgICB9CiAgXQp9Cg==" />
+  <link rel="icon" type="image/png" href="data:image/png;base64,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" />
+  
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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" />
+  <style data-inline-bundle="true">
+:root {
+  --bg: #05080b;
+  --bg-glow: #07131a;
+  --surface: #0b1116;
+  --surface-2: #111a22;
+  --surface-3: #17232d;
+  --border: rgba(140, 210, 225, 0.16);
+  --border-strong: rgba(0, 240, 255, 0.35);
+  --text: #eef7fa;
+  --text-muted: #8ea5b2;
+  --eye-color: #00f0ff;
+  --eye-glow: rgba(0, 232, 255, 0.58);
+  --eye-glow-soft: rgba(0, 210, 255, 0.24);
+  --accent: #00e5f5;
+  --accent-ink: #041318;
+  --danger: #ff5b6e;
+  --danger-bg: rgba(255, 91, 110, 0.14);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --ease-eye: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Emotion theme tokens */
+body.emotion-happy {
+  --eye-color: #00f7e8;
+  --eye-glow: rgba(0, 247, 232, 0.65);
+  --eye-glow-soft: rgba(0, 247, 200, 0.26);
+}
+body.emotion-sad {
+  --eye-color: #55a8ff;
+  --eye-glow: rgba(85, 168, 255, 0.42);
+  --eye-glow-soft: rgba(85, 168, 255, 0.16);
+}
+body.emotion-surprised {
+  --eye-color: #5cf8ff;
+  --eye-glow: rgba(92, 248, 255, 0.78);
+  --eye-glow-soft: rgba(92, 248, 255, 0.32);
+}
+body.emotion-thinking {
+  --eye-color: #2ce0ff;
+  --eye-glow: rgba(44, 224, 255, 0.54);
+  --eye-glow-soft: rgba(44, 224, 255, 0.2);
+}
+body.emotion-angry {
+  --eye-color: #ff5e5b;
+  --eye-glow: rgba(255, 94, 91, 0.65);
+  --eye-glow-soft: rgba(255, 94, 91, 0.26);
+}
+body.emotion-sleepy {
+  --eye-color: #36b5c4;
+  --eye-glow: rgba(54, 181, 196, 0.32);
+  --eye-glow-soft: rgba(54, 181, 196, 0.12);
+}
+body.emotion-love {
+  --eye-color: #ff6ea8;
+  --eye-glow: rgba(255, 110, 168, 0.65);
+  --eye-glow-soft: rgba(255, 110, 168, 0.28);
+}
+body.emotion-listening {
+  --eye-color: #00fff2;
+  --eye-glow: rgba(0, 255, 242, 0.72);
+  --eye-glow-soft: rgba(0, 255, 242, 0.3);
+}
+body.emotion-speaking {
+  --eye-color: #1cf3ff;
+  --eye-glow: rgba(28, 243, 255, 0.74);
+  --eye-glow-soft: rgba(28, 243, 255, 0.32);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.hidden, [hidden] {
+  display: none !important;
+}
+
+/* App Shell */
+.app-shell {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at 50% 48%, var(--bg-glow) 0%, var(--bg) 62%);
+  overflow: hidden;
+}
+
+/* Top HUD bar matching screenshot */
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(14px + var(--safe-top)) calc(16px + var(--safe-right)) 10px calc(16px + var(--safe-left));
+  pointer-events: none;
+}
+
+.top-bar > * {
+  pointer-events: auto;
+}
+
+.status-pill {
+  appearance: none;
+  background: rgba(5, 16, 22, 0.72);
+  color: var(--eye-color);
+  border: 1px solid rgba(0, 224, 240, 0.28);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: color 0.35s ease, border-color 0.35s ease, transform 0.15s ease;
+  max-width: 72vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-pill:active {
+  transform: scale(0.96);
+}
+
+.status-pill.is-offline {
+  color: #b4c2cb;
+  border-color: rgba(180, 194, 203, 0.25);
+}
+
+.gear-btn {
+  appearance: none;
+  width: 46px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(14, 20, 26, 0.8);
+  border: 1px solid rgba(180, 210, 220, 0.22);
+  color: #c8d6de;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.25s ease;
+}
+
+.gear-btn:hover, .gear-btn:focus-visible {
+  border-color: var(--border-strong);
+  color: var(--eye-color);
+  outline: none;
+}
+
+.gear-btn:active svg {
+  transform: rotate(45deg);
+}
+
+.gear-btn svg {
+  transition: transform 0.3s var(--ease-eye);
+}
+
+/* Eye Stage */
+.eye-stage {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 58px 20px calc(58px + var(--safe-bottom));
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: height 0.4s var(--ease-eye), padding 0.4s var(--ease-eye);
+}
+
+/* Split-screen when camera is ON: eyes top 50%, video bottom 50% */
+body.camera-active .eye-stage {
+  flex: 0 0 50dvh;
+  height: 50dvh;
+  padding: calc(52px + var(--safe-top)) 16px 34px;
+}
+
+.face-container {
+  --look-x: 0px;
+  --look-y: 0px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(30px, 6vh, 48px);
+  transform: translate3d(calc(var(--look-x) * 0.35), calc(var(--look-y) * 0.35), 0);
+  transition: transform 0.18s ease-out, gap 0.35s var(--ease-eye);
+}
+
+body.camera-active .face-container {
+  gap: 20px;
+}
+
+.eyes-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(34px, 11vw, 54px);
+  transform: translate3d(var(--look-x), var(--look-y), 0);
+  transition: transform 0.16s ease-out, gap 0.35s var(--ease-eye);
+  animation: breathe 4.6s ease-in-out infinite;
+}
+
+body.camera-active .eyes-wrap {
+  gap: clamp(26px, 8vw, 42px);
+}
+
+.eye-socket {
+  position: relative;
+  width: clamp(72px, 21vw, 108px);
+  height: clamp(94px, 26vw, 138px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: width 0.35s var(--ease-eye), height 0.35s var(--ease-eye);
+}
+
+body.camera-active .eye-socket {
+  width: clamp(58px, 16vw, 82px);
+  height: clamp(74px, 20vw, 104px);
+}
+
+.eye {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--eye-color);
+  border-radius: 38% / 30%;
+  box-shadow:
+    0 0 22px var(--eye-glow),
+    0 0 58px var(--eye-glow-soft),
+    0 0 96px var(--eye-glow-soft);
+  transform-origin: center center;
+  transition:
+    background-color 0.35s ease,
+    box-shadow 0.35s ease,
+    border-radius 0.35s var(--ease-eye),
+    transform 0.3s var(--ease-eye),
+    height 0.25s var(--ease-eye),
+    width 0.25s var(--ease-eye),
+    opacity 0.25s ease,
+    clip-path 0.35s var(--ease-eye);
+  overflow: hidden;
+}
+
+/* Soft subtle inner sheen for OLED glass feel */
+.eye::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 38% 24%, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 56%);
+  pointer-events: none;
+}
+
+.eye-heart {
+  position: absolute;
+  inset: 14% 10%;
+  width: 80%;
+  height: 72%;
+  fill: var(--eye-color);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.28s ease, transform 0.35s var(--ease-eye);
+}
+
+/* Eyelid masks matching OLED background color */
+.eyelid-top,
+.eyelid-bottom {
+  position: absolute;
+  left: -14%;
+  width: 128%;
+  height: 0%;
+  background: var(--bg);
+  z-index: 3;
+  pointer-events: none;
+  transition: height 0.28s var(--ease-eye), transform 0.32s var(--ease-eye), border-radius 0.3s ease;
+}
+
+.eyelid-top {
+  top: -10%;
+  transform-origin: center bottom;
+}
+
+.eyelid-bottom {
+  bottom: -10%;
+  transform-origin: center top;
+}
+
+/* Natural Blink */
+body.is-blinking .eye {
+  transform: scaleY(0.08) scaleX(1.06) !important;
+  transition-duration: 0.09s !important;
+}
+
+/* ---- EMOTION EXPRESSIONS ---- */
+body.emotion-happy .eyes-wrap {
+  animation: happyBounce 1.1s ease-in-out infinite;
+}
+body.emotion-happy .eye {
+  border-radius: 50% 50% 42% 42% / 60% 60% 28% 28%;
+  transform: scaleY(0.82) scaleX(1.05);
+}
+body.emotion-happy .eyelid-bottom {
+  height: 46%;
+  border-radius: 50% 50% 0 0 / 85% 85% 0 0;
+}
+
+body.emotion-sad .eye {
+  transform: scaleY(0.76) translateY(8px);
+  opacity: 0.88;
+}
+body.emotion-sad .eye-socket.left .eyelid-top {
+  height: 42%;
+  transform: rotate(-18deg) translateY(4px);
+}
+body.emotion-sad .eye-socket.right .eyelid-top {
+  height: 42%;
+  transform: rotate(18deg) translateY(4px);
+}
+
+body.emotion-surprised .eye {
+  transform: scaleY(1.16) scaleX(1.06);
+  border-radius: 46% / 44%;
+}
+
+body.emotion-thinking .eye-socket.left .eye {
+  transform: scaleY(0.62) scaleX(1.02) translateY(4px);
+}
+body.emotion-thinking .eye-socket.right .eye {
+  transform: scaleY(0.95) translateY(-4px);
+}
+body.emotion-thinking .eyes-wrap {
+  animation: thinkFloat 2.4s ease-in-out infinite;
+}
+
+body.emotion-angry .eye {
+  transform: scaleY(0.82);
+  border-radius: 30% / 26%;
+}
+body.emotion-angry .eye-socket.left .eyelid-top {
+  height: 48%;
+  transform: rotate(19deg) translateY(2px);
+}
+body.emotion-angry .eye-socket.right .eyelid-top {
+  height: 48%;
+  transform: rotate(-19deg) translateY(2px);
+}
+
+body.emotion-sleepy .eye {
+  transform: scaleY(0.28) scaleX(1.06) translateY(10px);
+  border-radius: 45% / 50%;
+  opacity: 0.8;
+}
+body.emotion-sleepy .eyes-wrap {
+  animation: sleepyBreath 3.6s ease-in-out infinite;
+}
+
+body.emotion-love .eye {
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+  animation: heartBeat 0.95s ease-in-out infinite;
+}
+body.emotion-love .eye::after {
+  opacity: 0;
+}
+body.emotion-love .eye-heart {
+  opacity: 1;
+  transform: scale(1.22);
+  filter: drop-shadow(0 0 18px var(--eye-glow)) drop-shadow(0 0 36px var(--eye-glow-soft));
+}
+
+body.emotion-listening .eye {
+  transform: scale(1.06);
+  animation: listenPulse 1.5s ease-in-out infinite;
+}
+
+body.emotion-speaking .eye {
+  animation: speakPulse 0.48s ease-in-out infinite alternate;
+}
+
+/* 7 Glowing Cyan Indicator Dots */
+.voice-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(9px, 2.8vw, 13px);
+  height: 28px;
+}
+
+.voice-dots .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--eye-color);
+  box-shadow: 0 0 10px var(--eye-glow);
+  opacity: 0.88;
+  transform: scaleY(1);
+  transition: background-color 0.35s ease, box-shadow 0.35s ease, transform 0.1s linear, opacity 0.2s ease;
+}
+
+body.emotion-neutral .voice-dots .dot {
+  animation: dotIdle 2.8s ease-in-out infinite;
+}
+body.emotion-neutral .voice-dots .dot:nth-child(2) { animation-delay: 0.15s; }
+body.emotion-neutral .voice-dots .dot:nth-child(3) { animation-delay: 0.3s; }
+body.emotion-neutral .voice-dots .dot:nth-child(4) { animation-delay: 0.45s; }
+body.emotion-neutral .voice-dots .dot:nth-child(5) { animation-delay: 0.6s; }
+body.emotion-neutral .voice-dots .dot:nth-child(6) { animation-delay: 0.75s; }
+body.emotion-neutral .voice-dots .dot:nth-child(7) { animation-delay: 0.9s; }
+
+body.emotion-thinking .voice-dots .dot {
+  animation: dotWave 1.15s ease-in-out infinite;
+}
+body.emotion-thinking .voice-dots .dot:nth-child(2) { animation-delay: 0.1s; }
+body.emotion-thinking .voice-dots .dot:nth-child(3) { animation-delay: 0.2s; }
+body.emotion-thinking .voice-dots .dot:nth-child(4) { animation-delay: 0.3s; }
+body.emotion-thinking .voice-dots .dot:nth-child(5) { animation-delay: 0.4s; }
+body.emotion-thinking .voice-dots .dot:nth-child(6) { animation-delay: 0.5s; }
+body.emotion-thinking .voice-dots .dot:nth-child(7) { animation-delay: 0.6s; }
+
+body.emotion-speaking .voice-dots .dot {
+  border-radius: 999px;
+  animation: dotSpeak 0.55s ease-in-out infinite alternate;
+}
+body.emotion-speaking .voice-dots .dot:nth-child(1) { animation-delay: 0.05s; }
+body.emotion-speaking .voice-dots .dot:nth-child(2) { animation-delay: 0.18s; }
+body.emotion-speaking .voice-dots .dot:nth-child(3) { animation-delay: 0.08s; }
+body.emotion-speaking .voice-dots .dot:nth-child(4) { animation-delay: 0.24s; }
+body.emotion-speaking .voice-dots .dot:nth-child(5) { animation-delay: 0.12s; }
+body.emotion-speaking .voice-dots .dot:nth-child(6) { animation-delay: 0.22s; }
+body.emotion-speaking .voice-dots .dot:nth-child(7) { animation-delay: 0.04s; }
+
+body.emotion-listening .voice-dots .dot {
+  border-radius: 999px;
+}
+
+.emotion-badge {
+  min-height: 18px;
+  font-size: 12px;
+  color: var(--eye-color);
+  opacity: 0;
+  letter-spacing: 0.02em;
+  transition: opacity 0.25s ease;
+}
+
+.emotion-badge.show {
+  opacity: 0.72;
+}
+
+/* Bottom subtle status caption */
+.caption-bar {
+  appearance: none;
+  position: absolute;
+  bottom: calc(14px + var(--safe-bottom));
+  left: 16px;
+  right: 16px;
+  background: transparent;
+  border: none;
+  color: var(--eye-color);
+  opacity: 0.72;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+  padding: 6px 10px;
+  cursor: pointer;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: opacity 0.2s ease, color 0.3s ease;
+}
+
+.caption-bar:hover, .caption-bar:active {
+  opacity: 1;
+}
+
+body.camera-active .caption-bar {
+  bottom: 4px;
+  font-size: 12px;
+  -webkit-line-clamp: 1;
+}
+
+/* Split-Screen Bottom Half Video Pane */
+.video-pane {
+  position: relative;
+  flex: 0 0 50dvh;
+  height: 50dvh;
+  width: 100%;
+  background: #020507;
+  border-top: 1px solid rgba(0, 232, 255, 0.35);
+  box-shadow: 0 -8px 28px rgba(0, 224, 255, 0.14);
+  overflow: hidden;
+}
+
+#camera-video,
+.demo-video-canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+#camera-video.mirrored {
+  transform: scaleX(-1);
+}
+
+.video-hud {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px calc(14px + var(--safe-right)) calc(14px + var(--safe-bottom)) calc(14px + var(--safe-left));
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0));
+}
+
+.video-tag {
+  font-size: 12px;
+  color: #dffaff;
+  background: rgba(5, 14, 19, 0.72);
+  border: 1px solid rgba(0, 232, 255, 0.28);
+  padding: 5px 10px;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+}
+
+.video-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vid-btn {
+  appearance: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(7, 15, 21, 0.78);
+  color: #eef8fb;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+.vid-btn.danger {
+  border-color: rgba(255, 91, 110, 0.48);
+  color: #ff99a6;
+}
+
+.video-overlay-msg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  text-align: center;
+  background: rgba(5, 10, 14, 0.92);
+  color: #d6eaef;
+  font-size: 14px;
+}
+
+.video-error-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.mini-pill-btn {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: rgba(0, 229, 245, 0.14);
+  color: var(--eye-color);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.mini-pill-btn.secondary {
+  border-color: var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+/* Settings Drawer */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.settings-drawer {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  top: 0;
+  z-index: 50;
+  width: min(100%, 440px);
+  height: 100dvh;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  box-shadow: -14px 0 40px rgba(0, 0, 0, 0.55);
+  animation: slideInRight 0.28s var(--ease-eye);
+}
+
+@media (max-width: 520px) {
+  .settings-drawer {
+    top: auto;
+    left: 0;
+    width: 100%;
+    height: min(92dvh, 760px);
+    border-left: none;
+    border-top: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    animation: slideInUp 0.28s var(--ease-eye);
+  }
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(14px + var(--safe-top)) 16px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+@media (max-width: 520px) {
+  .drawer-header {
+    padding-top: 14px;
+  }
+}
+
+.drawer-title-group {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.mini-eyes {
+  display: flex;
+  gap: 5px;
+  padding: 8px 9px;
+  background: #04070a;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.mini-eyes span {
+  width: 9px;
+  height: 12px;
+  border-radius: 4px;
+  background: var(--eye-color);
+  box-shadow: 0 0 8px var(--eye-glow);
+}
+
+.drawer-title-group h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.drawer-title-group p {
+  margin: 1px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.icon-close-btn {
+  appearance: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.drawer-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(7, 12, 16, 0.7);
+}
+
+.tab-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: 10px;
+  padding: 8px 4px;
+  font-size: 12.5px;
+  font-weight: 550;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.tab-btn.active {
+  background: rgba(0, 229, 245, 0.14);
+  border-color: rgba(0, 229, 245, 0.34);
+  color: var(--eye-color);
+}
+
+.drawer-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px 14px calc(20px + var(--safe-bottom));
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 229, 245, 0.28) transparent;
+}
+.drawer-body::-webkit-scrollbar,
+.messages-list::-webkit-scrollbar {
+  width: 5px;
+}
+.drawer-body::-webkit-scrollbar-thumb,
+.messages-list::-webkit-scrollbar-thumb {
+  background: rgba(0, 229, 245, 0.26);
+  border-radius: 999px;
+}
+.drawer-body::-webkit-scrollbar-track,
+.messages-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.tab-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Control Tiles */
+.control-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.compact-gap {
+  gap: 8px;
+}
+
+.action-tile {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 13px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.12s ease;
+}
+
+.action-tile:active {
+  transform: scale(0.97);
+}
+
+.action-tile .tile-icon {
+  color: var(--text-muted);
+  display: flex;
+}
+
+.action-tile .tile-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.action-tile .tile-state {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.action-tile.is-on {
+  background: rgba(0, 229, 245, 0.12);
+  border-color: rgba(0, 229, 245, 0.42);
+}
+
+.action-tile.is-on .tile-icon,
+.action-tile.is-on .tile-state {
+  color: var(--eye-color);
+}
+
+.action-tile.is-alert {
+  background: rgba(255, 91, 110, 0.14);
+  border-color: rgba(255, 91, 110, 0.45);
+}
+
+/* Setting Cards */
+.setting-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.card-row.compact {
+  margin-top: 4px;
+}
+
+.card-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.value-badge {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--eye-color);
+  background: rgba(0, 229, 245, 0.1);
+  border: 1px solid rgba(0, 229, 245, 0.22);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.volume-row {
+  display: grid;
+  grid-template-columns: 38px 1fr 38px;
+  align-items: center;
+  gap: 10px;
+}
+
+.step-btn {
+  appearance: none;
+  width: 38px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-3);
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.step-btn:active {
+  background: rgba(0, 229, 245, 0.2);
+  border-color: var(--border-strong);
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* Inputs & Buttons */
+.input-field {
+  width: 100%;
+  min-width: 0;
+  background: #070d12;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  padding: 9px 11px;
+  font-size: 13.5px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.input-field:focus {
+  border-color: var(--border-strong);
+}
+
+.input-field.textarea {
+  resize: vertical;
+  min-height: 82px;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-danger-ghost {
+  appearance: none;
+  border-radius: 10px;
+  padding: 9px 13px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  transition: opacity 0.15s ease, transform 0.12s ease, background-color 0.2s ease;
+}
+
+.btn-primary:active,
+.btn-secondary:active,
+.btn-danger-ghost:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn-secondary {
+  background: var(--surface-3);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn-danger-ghost {
+  background: var(--danger-bg);
+  color: #ff8e9b;
+  border-color: rgba(255, 91, 110, 0.28);
+}
+
+.btn-primary.small,
+.btn-secondary.small,
+.btn-danger-ghost.small {
+  padding: 7px 10px;
+  font-size: 12px;
+}
+
+.link-btn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: var(--eye-color);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.inline-actions,
+.ask-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stack-fields,
+.stack-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Emotion Grid */
+.emotion-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+}
+
+.emo-chip {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: #081016;
+  color: var(--text-muted);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: center;
+}
+
+.emo-chip.active {
+  background: rgba(0, 229, 245, 0.14);
+  border-color: var(--border-strong);
+  color: var(--eye-color);
+}
+
+/* Chat Tab */
+.panel-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.section-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.item-list.compact {
+  gap: 6px;
+}
+
+.list-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 12px;
+}
+
+.list-card.is-active {
+  border-color: var(--border-strong);
+  background: rgba(0, 229, 245, 0.08);
+}
+
+.list-card-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.list-card-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.list-card-sub {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.list-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.icon-danger-btn,
+.icon-mini-btn {
+  appearance: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-3);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.icon-danger-btn {
+  color: #ff8e9b;
+  background: var(--danger-bg);
+  border-color: rgba(255, 91, 110, 0.25);
+}
+
+/* Chat detail messages */
+.detail-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.topic-title-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 650;
+  padding: 6px 8px;
+}
+
+.topic-title-input:focus {
+  outline: none;
+  background: #070d12;
+  border-color: var(--border-strong);
+}
+
+.messages-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 46dvh;
+  overflow-y: auto;
+  padding: 4px 2px 10px;
+}
+
+.msg-bubble {
+  position: relative;
+  border-radius: 13px;
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 13.5px;
+  line-height: 1.45;
+  user-select: text;
+}
+
+.msg-bubble.user {
+  align-self: flex-end;
+  max-width: 88%;
+  background: rgba(0, 229, 245, 0.14);
+  border-color: rgba(0, 229, 245, 0.34);
+}
+
+.msg-bubble.bot {
+  align-self: flex-start;
+  max-width: 92%;
+}
+
+.msg-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 3px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.msg-del-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: #ff8e9b;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0 3px;
+}
+
+.msg-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.msg-source-tag {
+  margin-top: 5px;
+  font-size: 11px;
+  color: var(--eye-color);
+  opacity: 0.85;
+}
+
+.chat-input-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.icon-round-btn {
+  appearance: none;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-3);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.icon-round-btn.is-on {
+  background: rgba(0, 229, 245, 0.18);
+  border-color: var(--border-strong);
+  color: var(--eye-color);
+}
+
+/* Memory Tab */
+.helper-note {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.memory-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.folder-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.folder-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--eye-color);
+  padding: 2px 4px;
+}
+
+.checkbox-toggle {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.preview-card {
+  margin-top: 6px;
+}
+
+.preview-title {
+  font-size: 13.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.preview-body {
+  margin: 0;
+  max-height: 180px;
+  overflow: auto;
+  background: #060b0f;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #d6e7ee;
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+}
+
+/* Switch toggle */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 26px;
+  flex-shrink: 0;
+}
+.switch.small {
+  width: 40px;
+  height: 22px;
+}
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.switch .slider {
+  position: absolute;
+  inset: 0;
+  background: var(--surface-3);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.switch .slider::before {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 3px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: #b8cad3;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.switch.small .slider::before {
+  width: 14px;
+  height: 14px;
+}
+.switch input:checked + .slider {
+  background: rgba(0, 229, 245, 0.22);
+  border-color: var(--border-strong);
+}
+.switch input:checked + .slider::before {
+  transform: translate(20px, -50%);
+  background: var(--eye-color);
+  box-shadow: 0 0 8px var(--eye-glow);
+}
+.switch.small input:checked + .slider::before {
+  transform: translate(18px, -50%);
+}
+
+.toggle-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text);
+  padding-top: 6px;
+  border-top: 1px solid rgba(140, 210, 225, 0.1);
+}
+
+.install-guide {
+  background: #070d12;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.install-guide code {
+  color: var(--eye-color);
+  background: rgba(0, 229, 245, 0.08);
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+
+.install-guide .warn-tip {
+  color: #f3c879;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 18px 12px;
+  color: var(--text-muted);
+  font-size: 13px;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  top: calc(64px + var(--safe-top));
+  transform: translateX(-50%);
+  z-index: 80;
+  background: rgba(9, 18, 24, 0.94);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 13px;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.5);
+  max-width: 90vw;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* Keyframes */
+@keyframes breathe {
+  0%, 100% { transform: translate3d(var(--look-x), var(--look-y), 0) scale(1); }
+  50% { transform: translate3d(var(--look-x), var(--look-y), 0) scale(1.022); }
+}
+@keyframes happyBounce {
+  0%, 100% { transform: translate3d(var(--look-x), var(--look-y), 0) translateY(0); }
+  50% { transform: translate3d(var(--look-x), var(--look-y), 0) translateY(-8px); }
+}
+@keyframes thinkFloat {
+  0%, 100% { transform: translate3d(calc(var(--look-x) + 10px), calc(var(--look-y) - 8px), 0); }
+  50% { transform: translate3d(calc(var(--look-x) - 6px), calc(var(--look-y) - 10px), 0); }
+}
+@keyframes sleepyBreath {
+  0%, 100% { transform: translate3d(var(--look-x), var(--look-y), 0) translateY(0); }
+  50% { transform: translate3d(var(--look-x), var(--look-y), 0) translateY(5px); }
+}
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.1); }
+  50% { transform: scale(0.98); }
+  75% { transform: scale(1.07); }
+}
+@keyframes listenPulse {
+  0%, 100% { transform: scale(1.04); }
+  50% { transform: scale(1.09); }
+}
+@keyframes speakPulse {
+  from { transform: scaleY(0.96) scaleX(1.02); }
+  to { transform: scaleY(1.05) scaleX(0.99); }
+}
+@keyframes dotIdle {
+  0%, 100% { transform: scale(0.9); opacity: 0.72; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+@keyframes dotWave {
+  0%, 100% { transform: translateY(0) scale(0.85); opacity: 0.45; }
+  50% { transform: translateY(-7px) scale(1.2); opacity: 1; }
+}
+@keyframes dotSpeak {
+  from { transform: scaleY(0.85); opacity: 0.75; }
+  to { transform: scaleY(2.6); opacity: 1; }
+}
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0.6; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes slideInUp {
+  from { transform: translateY(100%); opacity: 0.7; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+</style>
+</head>
+<body class="emotion-neutral">
+  <div id="app" class="app-shell">
+    <!-- Top minimal HUD (faithful to reference screenshot) -->
+    <header class="top-bar" aria-label="Thanh trạng thái">
+      <button id="status-pill" class="status-pill" type="button" title="Xem trạng thái & kết nối">
+        <span id="status-text">Jarvis Mini • AI Online</span>
+      </button>
+
+      <button id="settings-btn" class="gear-btn" type="button" aria-label="Mở cài đặt và điều khiển" title="Cài đặt & điều khiển">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3.2"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Upper / Full Stage: Expressive Glowing Eyes -->
+    <main id="eye-stage" class="eye-stage" role="button" tabindex="0" aria-label="Chạm vào đôi mắt để nói chuyện hoặc tương tác">
+      <h1 class="sr-only">Jarvis Mini - Bot AI Đôi Mắt Biểu Cảm</h1>
+
+      <div id="face-container" class="face-container">
+        <div id="eyes-wrap" class="eyes-wrap">
+          <div class="eye-socket left">
+            <div class="eyelid-top"></div>
+            <div class="eye eye-left">
+              <svg class="eye-heart" viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M16 28s-11.2-6.8-13-14.2C1.7 8.4 5.5 4 10.2 4c2.8 0 4.8 1.5 5.8 3.3C17 5.5 19 4 21.8 4c4.7 0 8.5 4.4 7.2 9.8C27.2 21.2 16 28 16 28z"/>
+              </svg>
+            </div>
+            <div class="eyelid-bottom"></div>
+          </div>
+
+          <div class="eye-socket right">
+            <div class="eyelid-top"></div>
+            <div class="eye eye-right">
+              <svg class="eye-heart" viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M16 28s-11.2-6.8-13-14.2C1.7 8.4 5.5 4 10.2 4c2.8 0 4.8 1.5 5.8 3.3C17 5.5 19 4 21.8 4c4.7 0 8.5 4.4 7.2 9.8C27.2 21.2 16 28 16 28z"/>
+              </svg>
+            </div>
+            <div class="eyelid-bottom"></div>
+          </div>
+        </div>
+
+        <!-- 7 Glowing Cyan Indicator / Waveform Dots -->
+        <div id="voice-dots" class="voice-dots" aria-hidden="true">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+
+        <div id="emotion-badge" class="emotion-badge" aria-live="polite"></div>
+      </div>
+
+      <!-- Subtle bottom caption / mic status (matching screenshot) -->
+      <button id="caption-bar" class="caption-bar" type="button" title="Chạm để mở khung trò chuyện">
+        <span id="status-line">Chạm đôi mắt để nói • Mở ⚙ để điều khiển</span>
+      </button>
+    </main>
+
+    <!-- Bottom Half Split-Screen Video Panel (only visible when camera is ON) -->
+    <section id="video-pane" class="video-pane" aria-label="Khung hình camera tương tác video" hidden>
+      <video id="camera-video" autoplay playsinline muted></video>
+      <canvas id="video-canvas" class="hidden"></canvas>
+      <canvas id="demo-video-canvas" class="demo-video-canvas hidden"></canvas>
+
+      <div id="video-overlay-msg" class="video-overlay-msg" hidden>
+        <p id="video-error-text">Chưa bật được camera.</p>
+        <div class="video-error-actions">
+          <button id="retry-camera-btn" class="mini-pill-btn" type="button">Thử lại</button>
+          <button id="demo-camera-btn" class="mini-pill-btn secondary" type="button">Xem trước nửa dưới</button>
+        </div>
+      </div>
+
+      <div class="video-hud">
+        <span id="video-tag" class="video-tag">Camera trực tiếp</span>
+        <div class="video-actions">
+          <button id="flip-camera-btn" class="vid-btn" type="button" aria-label="Đổi camera trước hoặc sau" title="Đổi camera">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+          </button>
+          <button id="snap-camera-btn" class="vid-btn" type="button" aria-label="Chụp và hỏi bot về khung hình" title="Chụp & phân tích">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </button>
+          <button id="close-camera-btn" class="vid-btn danger" type="button" aria-label="Tắt camera" title="Tắt camera">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Backdrop for Settings Drawer -->
+    <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+
+    <!-- Settings Gear Drawer (ALL controls organized neatly here) -->
+    <aside id="settings-drawer" class="settings-drawer" role="dialog" aria-modal="true" aria-label="Bảng điều khiển và cài đặt Jarvis Mini" hidden>
+      <div class="drawer-header">
+        <div class="drawer-title-group">
+          <div class="mini-eyes" aria-hidden="true"><span></span><span></span></div>
+          <div>
+            <h2>Jarvis Mini</h2>
+            <p id="drawer-subtitle">Trung tâm điều khiển</p>
+          </div>
+        </div>
+        <button id="close-drawer-btn" class="icon-close-btn" type="button" aria-label="Đóng bảng cài đặt">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- Tabs inside Settings Gear -->
+      <nav class="drawer-tabs" role="tablist" aria-label="Mục cài đặt">
+        <button class="tab-btn active" type="button" role="tab" data-tab="controls" aria-selected="true">Điều khiển</button>
+        <button class="tab-btn" type="button" role="tab" data-tab="chats" aria-selected="false">Trò chuyện</button>
+        <button class="tab-btn" type="button" role="tab" data-tab="memory" aria-selected="false">Bộ nhớ</button>
+        <button class="tab-btn" type="button" role="tab" data-tab="web" aria-selected="false">Web &amp; Xuất</button>
+      </nav>
+
+      <div class="drawer-body">
+        <!-- TAB 1: CONTROLS -->
+        <section id="tab-controls" class="tab-panel active" role="tabpanel">
+          <div class="control-grid-2">
+            <button id="toggle-mic-btn" class="action-tile" type="button" aria-pressed="false">
+              <div class="tile-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+              </div>
+              <span class="tile-title">Micrô</span>
+              <span id="mic-state-label" class="tile-state">Đang tắt</span>
+            </button>
+
+            <button id="toggle-camera-btn" class="action-tile" type="button" aria-pressed="false">
+              <div class="tile-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+              </div>
+              <span class="tile-title">Camera Video</span>
+              <span id="camera-state-label" class="tile-state">Đang tắt</span>
+            </button>
+
+            <button id="toggle-speaker-btn" class="action-tile is-on" type="button" aria-pressed="true">
+              <div class="tile-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              </div>
+              <span class="tile-title">Loa đọc</span>
+              <span id="speaker-state-label" class="tile-state">Đang bật</span>
+            </button>
+
+            <button id="toggle-internet-btn" class="action-tile is-on" type="button" aria-pressed="true">
+              <div class="tile-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </div>
+              <span class="tile-title">Internet</span>
+              <span id="internet-state-label" class="tile-state">Đang bật</span>
+            </button>
+          </div>
+
+          <div class="setting-card">
+            <div class="card-row">
+              <span class="card-label">Âm lượng loa</span>
+              <span id="volume-readout" class="value-badge">85%</span>
+            </div>
+            <div class="volume-row">
+              <button id="vol-down-btn" class="step-btn" type="button" aria-label="Giảm âm lượng">−</button>
+              <input id="volume-slider" type="range" min="0" max="100" step="5" value="85" aria-label="Thanh trượt âm lượng" />
+              <button id="vol-up-btn" class="step-btn" type="button" aria-label="Tăng âm lượng">+</button>
+            </div>
+            <div class="card-row compact">
+              <label class="card-label" for="rate-slider">Tốc độ nói</label>
+              <span id="rate-readout" class="value-badge">1.0x</span>
+            </div>
+            <input id="rate-slider" type="range" min="0.7" max="1.5" step="0.05" value="1" aria-label="Tốc độ nói" />
+            <div class="inline-actions">
+              <select id="voice-select" class="input-field" aria-label="Chọn giọng đọc">
+                <option value="">Giọng tiếng Việt mặc định</option>
+              </select>
+              <button id="test-voice-btn" class="btn-secondary" type="button">Thử loa</button>
+            </div>
+          </div>
+
+          <div class="setting-card">
+            <div class="card-row">
+              <span class="card-label">Hỏi nhanh Jarvis</span>
+              <button id="open-chats-shortcut" class="link-btn" type="button">Xem mục chat</button>
+            </div>
+            <form id="quick-ask-form" class="ask-form">
+              <input id="quick-ask-input" class="input-field" type="text" placeholder="Nhập câu hỏi hoặc lệnh..." autocomplete="off" />
+              <button class="btn-primary" type="submit">Gửi</button>
+            </form>
+          </div>
+
+          <div class="setting-card">
+            <div class="card-row">
+              <span class="card-label">Cảm xúc đôi mắt</span>
+              <button id="auto-emotion-btn" class="link-btn" type="button">Tự động</button>
+            </div>
+            <div id="emotion-grid" class="emotion-grid">
+              <button type="button" class="emo-chip active" data-emo="neutral">Bình thường</button>
+              <button type="button" class="emo-chip" data-emo="happy">Vui vẻ</button>
+              <button type="button" class="emo-chip" data-emo="sad">Buồn</button>
+              <button type="button" class="emo-chip" data-emo="surprised">Ngạc nhiên</button>
+              <button type="button" class="emo-chip" data-emo="thinking">Suy nghĩ</button>
+              <button type="button" class="emo-chip" data-emo="angry">Nghiêm</button>
+              <button type="button" class="emo-chip" data-emo="sleepy">Buồn ngủ</button>
+              <button type="button" class="emo-chip" data-emo="love">Yêu thích</button>
+              <button type="button" class="emo-chip" data-emo="listening">Lắng nghe</button>
+              <button type="button" class="emo-chip" data-emo="speaking">Đang nói</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: CONVERSATIONS & SAVED QUESTIONS -->
+        <section id="tab-chats" class="tab-panel" role="tabpanel" hidden>
+          <div id="chat-list-view">
+            <div class="panel-toolbar">
+              <span class="section-meta" id="topics-count-label">1 mục trò chuyện</span>
+              <div class="toolbar-actions">
+                <button id="new-topic-btn" class="btn-primary small" type="button">+ Mục mới</button>
+                <button id="clear-topics-btn" class="btn-danger-ghost small" type="button">Xóa hết</button>
+              </div>
+            </div>
+            <div id="topics-list" class="item-list"></div>
+          </div>
+
+          <div id="chat-detail-view" hidden>
+            <div class="detail-header">
+              <button id="back-to-topics-btn" class="btn-secondary small" type="button">← Danh sách</button>
+              <input id="active-topic-title" class="topic-title-input" type="text" aria-label="Tên mục trò chuyện" />
+              <button id="delete-active-topic-btn" class="icon-danger-btn" type="button" title="Xóa mục trò chuyện này" aria-label="Xóa mục trò chuyện này">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+              </button>
+            </div>
+
+            <div id="messages-list" class="messages-list"></div>
+
+            <form id="chat-send-form" class="chat-input-bar">
+              <button id="chat-mic-btn" class="icon-round-btn" type="button" title="Nói bằng mic" aria-label="Nói bằng mic">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+              </button>
+              <input id="chat-input" class="input-field" type="text" placeholder="Hỏi Jarvis trong mục này..." autocomplete="off" />
+              <button class="btn-primary small" type="submit">Gửi</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- TAB 3: PHONE MEMORY & FOLDERS -->
+        <section id="tab-memory" class="tab-panel" role="tabpanel" hidden>
+          <p class="helper-note">Thêm tệp, thư mục từ bộ nhớ điện thoại hoặc ghi chú nhanh. Nội dung được lưu trực tiếp trên máy (IndexedDB) để Jarvis tra cứu khi trả lời.</p>
+
+          <div class="memory-actions-grid">
+            <button id="add-files-btn" class="btn-secondary" type="button">+ Thêm tệp</button>
+            <button id="add-folder-btn" class="btn-secondary" type="button">+ Thêm thư mục</button>
+            <button id="add-note-toggle-btn" class="btn-primary" type="button">+ Ghi chú</button>
+            <button id="sync-folder-btn" class="btn-secondary" type="button">↻ Cập nhật</button>
+          </div>
+          <input id="file-picker" type="file" multiple hidden accept=".txt,.md,.json,.csv,.html,.css,.js,.py,.xml,.log,.pdf,.png,.jpg,.jpeg,.webp,text/*" />
+          <input id="folder-picker" type="file" webkitdirectory directory multiple hidden />
+
+          <!-- Quick Add Note Form -->
+          <form id="note-form" class="setting-card" hidden>
+            <div class="card-row">
+              <span class="card-label">Thêm nội dung mới</span>
+              <button id="cancel-note-btn" class="link-btn" type="button">Đóng</button>
+            </div>
+            <input id="note-folder-input" class="input-field" type="text" placeholder="Thư mục (vd: Ghi chú cá nhân)" value="Ghi chú cá nhân" />
+            <input id="note-title-input" class="input-field" type="text" placeholder="Tiêu đề nội dung" required />
+            <textarea id="note-content-input" class="input-field textarea" rows="4" placeholder="Nhập nội dung kiến thức, lịch trình, danh sách..." required></textarea>
+            <button class="btn-primary" type="submit">Lưu vào bộ nhớ bot</button>
+          </form>
+
+          <div class="panel-toolbar">
+            <input id="memory-search-input" class="input-field" type="search" placeholder="Tìm trong bộ nhớ máy..." />
+            <button id="clear-memory-btn" class="btn-danger-ghost small" type="button">Xóa hết</button>
+          </div>
+
+          <div id="memory-stats" class="section-meta">0 tệp • 0 thư mục</div>
+          <div id="memory-list" class="item-list"></div>
+
+          <!-- Inline Preview Drawer -->
+          <div id="memory-preview" class="setting-card preview-card" hidden>
+            <div class="card-row">
+              <strong id="preview-title" class="preview-title">Xem trước</strong>
+              <button id="close-preview-btn" class="link-btn" type="button">Đóng</button>
+            </div>
+            <div id="preview-meta" class="section-meta"></div>
+            <pre id="preview-body" class="preview-body"></pre>
+          </div>
+        </section>
+
+        <!-- TAB 4: INTERNET, AI & EXPORT TO HOME SCREEN -->
+        <section id="tab-web" class="tab-panel" role="tabpanel" hidden>
+          <div class="setting-card">
+            <div class="card-row">
+              <div>
+                <div class="card-label">Kết nối Internet</div>
+                <div id="network-status-text" class="section-meta">Trạng thái mạng: Đang kiểm tra...</div>
+              </div>
+              <label class="switch">
+                <input id="internet-switch" type="checkbox" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="toggle-line">
+              <span>Tra cứu Wikipedia tiếng Việt</span>
+              <label class="switch small">
+                <input id="wiki-switch" type="checkbox" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="toggle-line">
+              <span>Lấy thời tiết trực tuyến (Open-Meteo)</span>
+              <label class="switch small">
+                <input id="weather-switch" type="checkbox" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="inline-actions">
+              <label class="sr-only" for="city-select">Thành phố thời tiết</label>
+              <select id="city-select" class="input-field">
+                <option value="21.0285,105.8542,Hà Nội">Thời tiết: Hà Nội</option>
+                <option value="10.8231,106.6297,TP. Hồ Chí Minh">Thời tiết: TP. Hồ Chí Minh</option>
+                <option value="16.0544,108.2022,Đà Nẵng">Thời tiết: Đà Nẵng</option>
+                <option value="20.8449,106.6881,Hải Phòng">Thời tiết: Hải Phòng</option>
+                <option value="10.0452,105.7469,Cần Thơ">Thời tiết: Cần Thơ</option>
+                <option value="16.4637,107.5909,Huế">Thời tiết: Huế</option>
+                <option value="11.9404,108.4583,Đà Lạt">Thời tiết: Đà Lạt</option>
+                <option value="12.2388,109.1967,Nha Trang">Thời tiết: Nha Trang</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="setting-card">
+            <div class="card-row">
+              <span class="card-label">Nguồn thông tin web tùy chỉnh</span>
+            </div>
+            <form id="source-form" class="ask-form">
+              <input id="source-input" class="input-field" type="url" placeholder="https://vi.wikipedia.org/..." required />
+              <button class="btn-secondary small" type="submit">+ Thêm</button>
+            </form>
+            <div id="sources-list" class="item-list compact"></div>
+          </div>
+
+          <div class="setting-card">
+            <div class="card-row">
+              <span class="card-label">AI nâng cao (tùy chọn)</span>
+            </div>
+            <select id="ai-provider-select" class="input-field">
+              <option value="local">Bộ não Jarvis nội bộ + Wikipedia (miễn phí)</option>
+              <option value="gemini">Google Gemini API (cần API Key)</option>
+              <option value="openai">OpenAI / Tương thích OpenAI (cần API Key)</option>
+            </select>
+            <div id="ai-config-fields" class="stack-fields" hidden>
+              <input id="ai-endpoint-input" class="input-field" type="url" placeholder="Endpoint (để trống dùng mặc định)" />
+              <input id="ai-model-input" class="input-field" type="text" placeholder="Model (vd: gemini-2.5-flash hoặc gpt-4o-mini)" />
+              <input id="ai-key-input" class="input-field" type="password" placeholder="API Key (chỉ lưu riêng trên máy này)" autocomplete="off" />
+              <div class="inline-actions">
+                <button id="save-ai-btn" class="btn-primary small" type="button">Lưu cấu hình</button>
+                <button id="clear-ai-btn" class="btn-danger-ghost small" type="button">Xóa key</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="setting-card export-card">
+            <div class="card-row">
+              <span class="card-label">Xuất tạo ra màn hình chính</span>
+            </div>
+            <p class="helper-note">Cài Jarvis Mini như một ứng dụng thực thụ trên màn hình điện thoại (có biểu tượng đôi mắt xanh phát sáng).</p>
+            <div class="stack-actions">
+              <button id="install-pwa-btn" class="btn-primary" type="button">📲 Thêm vào màn hình chính</button>
+              <button id="export-html-btn" class="btn-secondary" type="button">⬇ Tải file HTML độc lập</button>
+              <div class="control-grid-2 compact-gap">
+                <button id="export-backup-btn" class="btn-secondary small" type="button">Xuất sao lưu JSON</button>
+                <button id="import-backup-btn" class="btn-secondary small" type="button">Nhập sao lưu JSON</button>
+              </div>
+              <input id="import-backup-input" type="file" accept=".json,application/json" hidden />
+            </div>
+            <div id="install-guide" class="install-guide">
+              <div><strong>Android (Chrome):</strong> Nhấn menu <code>⋮</code> → <em>Thêm vào màn hình chính</em> / <em>Cài đặt ứng dụng</em>.</div>
+              <div><strong>iPhone (Safari):</strong> Nhấn nút <em>Chia sẻ (□↑)</em> → <em>Thêm vào MH chính</em>.</div>
+              <div class="warn-tip"><strong>Lưu ý Mic &amp; Camera:</strong> Mở qua địa chỉ <code>https://</code> hoặc <code>localhost</code>. Trình duyệt sẽ chặn mic nếu mở bằng đường dẫn <code>content://</code>.</div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- Non-intrusive toast feedback -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <script>
+/* Jarvis Mini - Trợ lý AI Đôi Mắt Biểu Cảm (Mobile PWA) */
+(() => {
+  'use strict';
+
+  // ==================== CONSTANTS & DEFAULT STATE ====================
+  const STORAGE_KEY = 'jarvis_mini_state_v1';
+  const DB_NAME = 'jarvis_mini_memory_db';
+  const DB_VERSION = 1;
+  const STORE_FILES = 'files';
+  const STORE_HANDLES = 'handles';
+
+  const EMOTION_LABELS = {
+    neutral: 'Bình thường',
+    happy: 'Vui vẻ',
+    sad: 'Buồn',
+    surprised: 'Ngạc nhiên',
+    thinking: 'Đang suy nghĩ',
+    angry: 'Nghiêm nghị',
+    sleepy: 'Buồn ngủ',
+    love: 'Yêu thích',
+    listening: 'Đang lắng nghe',
+    speaking: 'Đang nói'
+  };
+
+  const defaultSettings = {
+    volume: 85,
+    rate: 1.0,
+    voiceURI: '',
+    speakerOn: true,
+    internetOn: true,
+    wikiOn: true,
+    weatherOn: true,
+    city: '21.0285,105.8542,Hà Nội',
+    aiProvider: 'local', // 'local' | 'gemini' | 'openai'
+    aiEndpoint: '',
+    aiModel: '',
+    aiKey: '',
+    facingMode: 'user',
+    customSources: []
+  };
+
+  function createWelcomeTopic() {
+    const now = Date.now();
+    return {
+      id: 'topic_' + now,
+      title: 'Trò chuyện chung',
+      createdAt: now,
+      updatedAt: now,
+      messages: [
+        {
+          id: 'msg_' + now,
+          role: 'bot',
+          text: 'Xin chào! Tôi là Jarvis Mini. Bạn có thể chạm vào đôi mắt để nói chuyện, hoặc mở nút bánh răng ⚙ để bật camera nửa màn hình, chỉnh âm lượng, quản lý bộ nhớ điện thoại và các mục trò chuyện.',
+          emotion: 'happy',
+          source: 'Hệ thống',
+          ts: now
+        }
+      ]
+    };
+  }
+
+  function loadPersistedState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        const settings = { ...defaultSettings, ...(parsed.settings || {}) };
+        const topics = Array.isArray(parsed.topics) && parsed.topics.length ? parsed.topics : [createWelcomeTopic()];
+        const activeTopicId = topics.some(t => t.id === parsed.activeTopicId) ? parsed.activeTopicId : topics[0].id;
+        return { settings, topics, activeTopicId };
+      }
+    } catch (_) {}
+    const welcome = createWelcomeTopic();
+    return { settings: { ...defaultSettings }, topics: [welcome], activeTopicId: welcome.id };
+  }
+
+  const state = {
+    ...loadPersistedState(),
+    emotion: 'neutral',
+    manualEmotion: false,
+    micActive: false,
+    cameraActive: false,
+    demoCameraActive: false,
+    speaking: false,
+    thinking: false,
+    lastSnapshotDataUrl: null,
+    memoryItems: [],
+    activeTab: 'controls',
+    chatView: 'list', // 'list' | 'detail'
+    deferredPrompt: null,
+    pendingDeleteConfirm: null
+  };
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        settings: state.settings,
+        topics: state.topics,
+        activeTopicId: state.activeTopicId
+      }));
+    } catch (_) {}
+  }
+
+  // ==================== DOM REFERENCES ====================
+  const $ = (id) => document.getElementById(id);
+  const el = {
+    body: document.body,
+    statusPill: $('status-pill'),
+    statusText: $('status-text'),
+    settingsBtn: $('settings-btn'),
+    eyeStage: $('eye-stage'),
+    faceContainer: $('face-container'),
+    voiceDots: $('voice-dots'),
+    dotEls: Array.from(document.querySelectorAll('#voice-dots .dot')),
+    emotionBadge: $('emotion-badge'),
+    captionBar: $('caption-bar'),
+    statusLine: $('status-line'),
+
+    videoPane: $('video-pane'),
+    cameraVideo: $('camera-video'),
+    videoCanvas: $('video-canvas'),
+    demoVideoCanvas: $('demo-video-canvas'),
+    videoOverlayMsg: $('video-overlay-msg'),
+    videoErrorText: $('video-error-text'),
+    videoTag: $('video-tag'),
+    retryCameraBtn: $('retry-camera-btn'),
+    demoCameraBtn: $('demo-camera-btn'),
+    flipCameraBtn: $('flip-camera-btn'),
+    snapCameraBtn: $('snap-camera-btn'),
+    closeCameraBtn: $('close-camera-btn'),
+
+    drawerBackdrop: $('drawer-backdrop'),
+    settingsDrawer: $('settings-drawer'),
+    closeDrawerBtn: $('close-drawer-btn'),
+    drawerSubtitle: $('drawer-subtitle'),
+    tabBtns: Array.from(document.querySelectorAll('.tab-btn')),
+    tabPanels: {
+      controls: $('tab-controls'),
+      chats: $('tab-chats'),
+      memory: $('tab-memory'),
+      web: $('tab-web')
+    },
+
+    // Controls
+    toggleMicBtn: $('toggle-mic-btn'),
+    micStateLabel: $('mic-state-label'),
+    toggleCameraBtn: $('toggle-camera-btn'),
+    cameraStateLabel: $('camera-state-label'),
+    toggleSpeakerBtn: $('toggle-speaker-btn'),
+    speakerStateLabel: $('speaker-state-label'),
+    toggleInternetBtn: $('toggle-internet-btn'),
+    internetStateLabel: $('internet-state-label'),
+    volDownBtn: $('vol-down-btn'),
+    volUpBtn: $('vol-up-btn'),
+    volumeSlider: $('volume-slider'),
+    volumeReadout: $('volume-readout'),
+    rateSlider: $('rate-slider'),
+    rateReadout: $('rate-readout'),
+    voiceSelect: $('voice-select'),
+    testVoiceBtn: $('test-voice-btn'),
+    quickAskForm: $('quick-ask-form'),
+    quickAskInput: $('quick-ask-input'),
+    openChatsShortcut: $('open-chats-shortcut'),
+    emotionGrid: $('emotion-grid'),
+    autoEmotionBtn: $('auto-emotion-btn'),
+
+    // Chats
+    chatListView: $('chat-list-view'),
+    chatDetailView: $('chat-detail-view'),
+    topicsCountLabel: $('topics-count-label'),
+    newTopicBtn: $('new-topic-btn'),
+    clearTopicsBtn: $('clear-topics-btn'),
+    topicsList: $('topics-list'),
+    backToTopicsBtn: $('back-to-topics-btn'),
+    activeTopicTitle: $('active-topic-title'),
+    deleteActiveTopicBtn: $('delete-active-topic-btn'),
+    messagesList: $('messages-list'),
+    chatSendForm: $('chat-send-form'),
+    chatMicBtn: $('chat-mic-btn'),
+    chatInput: $('chat-input'),
+
+    // Memory
+    addFilesBtn: $('add-files-btn'),
+    addFolderBtn: $('add-folder-btn'),
+    addNoteToggleBtn: $('add-note-toggle-btn'),
+    syncFolderBtn: $('sync-folder-btn'),
+    filePicker: $('file-picker'),
+    folderPicker: $('folder-picker'),
+    noteForm: $('note-form'),
+    cancelNoteBtn: $('cancel-note-btn'),
+    noteFolderInput: $('note-folder-input'),
+    noteTitleInput: $('note-title-input'),
+    noteContentInput: $('note-content-input'),
+    memorySearchInput: $('memory-search-input'),
+    clearMemoryBtn: $('clear-memory-btn'),
+    memoryStats: $('memory-stats'),
+    memoryList: $('memory-list'),
+    memoryPreview: $('memory-preview'),
+    previewTitle: $('preview-title'),
+    previewMeta: $('preview-meta'),
+    previewBody: $('preview-body'),
+    closePreviewBtn: $('close-preview-btn'),
+
+    // Web & Export
+    internetSwitch: $('internet-switch'),
+    networkStatusText: $('network-status-text'),
+    wikiSwitch: $('wiki-switch'),
+    weatherSwitch: $('weather-switch'),
+    citySelect: $('city-select'),
+    sourceForm: $('source-form'),
+    sourceInput: $('source-input'),
+    sourcesList: $('sources-list'),
+    aiProviderSelect: $('ai-provider-select'),
+    aiConfigFields: $('ai-config-fields'),
+    aiEndpointInput: $('ai-endpoint-input'),
+    aiModelInput: $('ai-model-input'),
+    aiKeyInput: $('ai-key-input'),
+    saveAiBtn: $('save-ai-btn'),
+    clearAiBtn: $('clear-ai-btn'),
+    installPwaBtn: $('install-pwa-btn'),
+    exportHtmlBtn: $('export-html-btn'),
+    exportBackupBtn: $('export-backup-btn'),
+    importBackupBtn: $('import-backup-btn'),
+    importBackupInput: $('import-backup-input'),
+
+    toast: $('toast')
+  };
+
+  // ==================== UTILITIES ====================
+  let toastTimer = null;
+  function showToast(msg, ms = 2500) {
+    el.toast.textContent = msg;
+    el.toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.toast.hidden = true; }, ms);
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function normalizeVi(str) {
+    return String(str || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd')
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function formatTime(ts) {
+    try {
+      const d = new Date(ts);
+      return d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) + ' · ' +
+        d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' });
+    } catch (_) {
+      return '';
+    }
+  }
+
+  function formatBytes(bytes) {
+    if (!bytes) return '0 B';
+    const units = ['B', 'KB', 'MB', 'GB'];
+    let i = 0;
+    let val = bytes;
+    while (val >= 1024 && i < units.length - 1) { val /= 1024; i++; }
+    return `${val.toFixed(i === 0 ? 0 : 1)} ${units[i]}`;
+  }
+
+  function confirmInline(btn, key, confirmLabel, onConfirm) {
+    if (state.pendingDeleteConfirm === key) {
+      state.pendingDeleteConfirm = null;
+      onConfirm();
+      return;
+    }
+    const orig = btn.textContent;
+    state.pendingDeleteConfirm = key;
+    btn.textContent = confirmLabel;
+    btn.classList.add('is-alert');
+    setTimeout(() => {
+      if (state.pendingDeleteConfirm === key) {
+        state.pendingDeleteConfirm = null;
+        btn.textContent = orig;
+        btn.classList.remove('is-alert');
+      }
+    }, 3200);
+  }
+
+  function setStatusLine(text) {
+    el.statusLine.textContent = text;
+  }
+
+  // ==================== INDEXEDDB (PHONE MEMORY & FOLDERS) ====================
+  let dbPromise = null;
+  function openMemoryDB() {
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise((resolve, reject) => {
+      if (!('indexedDB' in window)) {
+        reject(new Error('IndexedDB không được hỗ trợ'));
+        return;
+      }
+      const req = indexedDB.open(DB_NAME, DB_VERSION);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(STORE_FILES)) {
+          db.createObjectStore(STORE_FILES, { keyPath: 'id' });
+        }
+        if (!db.objectStoreNames.contains(STORE_HANDLES)) {
+          db.createObjectStore(STORE_HANDLES, { keyPath: 'id' });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+    return dbPromise;
+  }
+
+  async function dbGetAll(storeName) {
+    try {
+      const db = await openMemoryDB();
+      return await new Promise((resolve, reject) => {
+        const tx = db.transaction(storeName, 'readonly');
+        const req = tx.objectStore(storeName).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+    } catch (_) {
+      return [];
+    }
+  }
+
+  async function dbPut(storeName, value) {
+    const db = await openMemoryDB();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(storeName, 'readwrite');
+      tx.objectStore(storeName).put(value);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+
+  async function dbDelete(storeName, key) {
+    const db = await openMemoryDB();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(storeName, 'readwrite');
+      tx.objectStore(storeName).delete(key);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+
+  async function dbClear(storeName) {
+    const db = await openMemoryDB();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(storeName, 'readwrite');
+      tx.objectStore(storeName).clear();
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+
+  async function loadMemoryItems() {
+    const items = await dbGetAll(STORE_FILES);
+    items.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+    state.memoryItems = items;
+    renderMemoryList();
+  }
+
+  function isTextReadable(file) {
+    const t = (file.type || '').toLowerCase();
+    if (t.startsWith('text/')) return true;
+    if (/json|xml|javascript|csv|yaml/.test(t)) return true;
+    const ext = (file.name.split('.').pop() || '').toLowerCase();
+    return ['txt', 'md', 'markdown', 'json', 'csv', 'tsv', 'html', 'htm', 'css', 'js', 'ts', 'py', 'java', 'c', 'cpp', 'xml', 'log', 'ini', 'yaml', 'yml', 'sql', 'sh'].includes(ext);
+  }
+
+  async function ingestFileList(fileList, defaultFolder = 'Tệp đã chọn') {
+    const files = Array.from(fileList || []);
+    if (!files.length) return;
+    let added = 0;
+
+    for (const file of files) {
+      const rel = file.webkitRelativePath || '';
+      let folder = defaultFolder;
+      if (rel && rel.includes('/')) {
+        const parts = rel.split('/');
+        parts.pop();
+        folder = parts.join('/');
+      }
+      let content = '';
+      let kind = 'binary';
+      if (isTextReadable(file)) {
+        kind = 'text';
+        try {
+          content = (await file.text()).slice(0, 120000);
+        } catch (_) {
+          content = '';
+        }
+      } else if ((file.type || '').startsWith('image/')) {
+        kind = 'image';
+        content = `[Tệp hình ảnh] ${file.name} (${formatBytes(file.size)})`;
+      } else {
+        content = `[Tệp đính kèm] ${file.name} (${file.type || 'không rõ loại'}, ${formatBytes(file.size)})`;
+      }
+
+      const id = 'mem_' + normalizeVi(folder + '/' + file.name).replace(/\s+/g, '_') + '_' + file.size;
+      const item = {
+        id,
+        name: file.name,
+        folder,
+        kind,
+        mime: file.type || 'application/octet-stream',
+        size: file.size || content.length,
+        content,
+        enabled: true,
+        updatedAt: file.lastModified || Date.now()
+      };
+      await dbPut(STORE_FILES, item);
+      added++;
+    }
+
+    await loadMemoryItems();
+    setEmotion('happy', true, 1800);
+    showToast(`Đã cập nhật ${added} tệp vào bộ nhớ bot!`);
+  }
+
+  async function pickFolderWithSync() {
+    if ('showDirectoryPicker' in window) {
+      try {
+        const dirHandle = await window.showDirectoryPicker({ mode: 'read' });
+        await dbPut(STORE_HANDLES, { id: 'dir_' + dirHandle.name, name: dirHandle.name, handle: dirHandle });
+        await syncDirectoryHandle(dirHandle);
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    el.folderPicker.click();
+  }
+
+  async function syncDirectoryHandle(dirHandle, prefix = '') {
+    const folderName = prefix ? `${prefix}/${dirHandle.name}` : dirHandle.name;
+    let count = 0;
+    const batch = [];
+    try {
+      for await (const entry of dirHandle.values()) {
+        if (entry.kind === 'file') {
+          batch.push(await entry.getFile());
+        } else if (entry.kind === 'directory' && folderName.split('/').length < 4) {
+          count += await syncDirectoryHandle(entry, folderName);
+        }
+      }
+      if (batch.length) {
+        await ingestFileList(batch, folderName);
+        count += batch.length;
+      }
+    } catch (_) {}
+    return count;
+  }
+
+  async function syncSavedFolders() {
+    const handles = await dbGetAll(STORE_HANDLES);
+    if (!handles.length) {
+      showToast('Chọn thư mục để Jarvis đồng bộ & cập nhật!');
+      el.folderPicker.click();
+      return;
+    }
+    let total = 0;
+    for (const h of handles) {
+      if (h.handle && h.handle.queryPermission) {
+        let perm = await h.handle.queryPermission({ mode: 'read' });
+        if (perm !== 'granted' && h.handle.requestPermission) {
+          perm = await h.handle.requestPermission({ mode: 'read' });
+        }
+        if (perm === 'granted') {
+          total += await syncDirectoryHandle(h.handle);
+        }
+      }
+    }
+    showToast(total > 0 ? `Đã đồng bộ ${total} tệp từ thư mục máy!` : 'Chưa có quyền thư mục, hãy chọn lại.');
+  }
+
+  function searchMemory(query, topK = 3) {
+    const enabled = state.memoryItems.filter(i => i.enabled && i.content);
+    if (!enabled.length) return [];
+    const qNorm = normalizeVi(query);
+    const stopWords = new Set(['la', 'gi', 'cua', 'cho', 'toi', 'ban', 'va', 'co', 'trong', 've', 'nay', 'do', 'hay', 'xem', 'tim', 'biet', 'noi', 'cac', 'mot', 'nhung', 'duoc', 'o', 'dau', 'sao', 'nhu', 'the', 'nao', 'file', 'thu', 'muc']);
+    const tokens = qNorm.split(' ').filter(t => t.length >= 2 && !stopWords.has(t));
+    if (!tokens.length) return [];
+
+    const scored = [];
+    for (const item of enabled) {
+      const hay = normalizeVi(`${item.folder} ${item.name} ${item.content}`);
+      let score = 0;
+      for (const tok of tokens) {
+        if (normalizeVi(item.name).includes(tok)) score += 6;
+        if (normalizeVi(item.folder).includes(tok)) score += 3;
+        const matches = hay.split(tok).length - 1;
+        score += Math.min(matches, 8) * 1.5;
+      }
+      if (score > 0) {
+        // Extract best snippet
+        const lines = item.content.split(/\n+/).filter(l => l.trim());
+        let bestLine = lines[0] || item.content.slice(0, 260);
+        let bestLineScore = -1;
+        for (const line of lines) {
+          const ln = normalizeVi(line);
+          let ls = 0;
+          for (const tok of tokens) if (ln.includes(tok)) ls++;
+          if (ls > bestLineScore) {
+            bestLineScore = ls;
+            bestLine = line;
+          }
+        }
+        scored.push({
+          item,
+          score,
+          snippet: bestLine.slice(0, 320).trim()
+        });
+      }
+    }
+    return scored.sort((a, b) => b.score - a.score).slice(0, topK);
+  }
+
+  // ==================== EMOTION & EYES ENGINE ====================
+  let emotionResetTimer = null;
+  function setEmotion(emo, temporary = false, durationMs = 2600) {
+    if (!EMOTION_LABELS[emo]) emo = 'neutral';
+    state.emotion = emo;
+    Object.keys(EMOTION_LABELS).forEach(k => el.body.classList.remove('emotion-' + k));
+    el.body.classList.add('emotion-' + emo);
+
+    // Update emotion chips
+    el.emotionGrid.querySelectorAll('.emo-chip').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.emo === emo);
+    });
+
+    // Subtle emotion label below dots
+    if (emo !== 'neutral') {
+      el.emotionBadge.textContent = EMOTION_LABELS[emo];
+      el.emotionBadge.classList.add('show');
+    } else {
+      el.emotionBadge.classList.remove('show');
+      el.emotionBadge.textContent = '';
+    }
+
+    clearTimeout(emotionResetTimer);
+    if (temporary && !state.manualEmotion) {
+      emotionResetTimer = setTimeout(() => {
+        if (state.speaking) setEmotion('speaking');
+        else if (state.micActive) setEmotion('listening');
+        else if (state.thinking) setEmotion('thinking');
+        else setEmotion('neutral');
+      }, durationMs);
+    }
+  }
+
+  // Natural auto-blinking
+  function scheduleBlink() {
+    const delay = state.emotion === 'sleepy' ? 2200 + Math.random() * 1800 : 2800 + Math.random() * 3400;
+    setTimeout(() => {
+      if (state.emotion !== 'love' && state.emotion !== 'happy') {
+        el.body.classList.add('is-blinking');
+        setTimeout(() => {
+          el.body.classList.remove('is-blinking');
+          // Occasional double blink
+          if (Math.random() < 0.16) {
+            setTimeout(() => {
+              el.body.classList.add('is-blinking');
+              setTimeout(() => el.body.classList.remove('is-blinking'), 110);
+            }, 130);
+          }
+        }, 125);
+      }
+      scheduleBlink();
+    }, delay);
+  }
+  scheduleBlink();
+
+  // Gentle idle glance & pointer tracking
+  let pointerIdleTimer = null;
+  let isUserTracking = false;
+  function setLook(x, y) {
+    const maxX = state.cameraActive ? 14 : 20;
+    const maxY = state.cameraActive ? 10 : 14;
+    const cx = Math.max(-maxX, Math.min(maxX, x));
+    const cy = Math.max(-maxY, Math.min(maxY, y));
+    el.faceContainer.style.setProperty('--look-x', `${cx.toFixed(1)}px`);
+    el.faceContainer.style.setProperty('--look-y', `${cy.toFixed(1)}px`);
+  }
+
+  el.eyeStage.addEventListener('pointermove', (e) => {
+    const rect = el.eyeStage.getBoundingClientRect();
+    const dx = ((e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2)) * 18;
+    const dy = ((e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2)) * 12;
+    isUserTracking = true;
+    setLook(dx, dy);
+    clearTimeout(pointerIdleTimer);
+    pointerIdleTimer = setTimeout(() => {
+      isUserTracking = false;
+      setLook(0, 0);
+    }, 2000);
+  });
+
+  setInterval(() => {
+    if (!isUserTracking && !state.thinking && !state.speaking) {
+      if (Math.random() < 0.45) {
+        setLook((Math.random() - 0.5) * 18, (Math.random() - 0.5) * 9);
+      } else {
+        setLook(0, 0);
+      }
+    }
+  }, 3600);
+
+  function detectEmotionFromText(text) {
+    const n = normalizeVi(text);
+    if (/(yeu|thuong|tim|de thuong|cute|cam on nhieu|tuyet voi)/.test(n)) return 'love';
+    if (/(vui|cuoi|haha|hihi|tuyet|gioi|hay qua|chao|xin chao|tot)/.test(n)) return 'happy';
+    if (/(buon|khoc|chan|met moi|tuyet vong|co don|dau)/.test(n)) return 'sad';
+    if (/(gian|tuc|boc minh|kho chiu|ghet|sai roi)/.test(n)) return 'angry';
+    if (/(ngac nhien|wow|troi oi|that sao|khong the tin|oi)/.test(n)) return 'surprised';
+    if (/(ngu|buon ngu|khuya|di ngu|chuc ngu ngon|met qua)/.test(n)) return 'sleepy';
+    if (/(tai sao|nhu the nao|la gi|tinh|tim|tra cuu|phai khong|giai thich)/.test(n)) return 'thinking';
+    return 'neutral';
+  }
+
+  // ==================== STATUS PILL & NETWORK ====================
+  function isOnlineActive() {
+    return state.settings.internetOn && navigator.onLine;
+  }
+
+  function updateStatusUI() {
+    const realNet = navigator.onLine;
+    let label = 'Jarvis Mini • AI Online';
+    let offline = false;
+
+    if (state.speaking) {
+      label = 'Jarvis Mini • Đang nói';
+    } else if (state.micActive) {
+      label = 'Jarvis Mini • Đang nghe';
+    } else if (state.thinking) {
+      label = 'Jarvis Mini • Đang suy nghĩ';
+    } else if (!state.settings.internetOn) {
+      label = 'Jarvis Mini • Offline';
+      offline = true;
+    } else if (!realNet) {
+      label = 'Jarvis Mini • Mất mạng';
+      offline = true;
+    } else if (state.cameraActive) {
+      label = 'Jarvis Mini • Video bật';
+    }
+
+    el.statusText.textContent = label;
+    el.statusPill.classList.toggle('is-offline', offline);
+
+    el.networkStatusText.textContent = state.settings.internetOn
+      ? (realNet ? 'Đang bật & có kết nối mạng' : 'Đã bật nhưng thiết bị đang mất mạng')
+      : 'Đã tắt (chỉ dùng dữ liệu trên máy)';
+
+    // Sync tiles
+    el.toggleMicBtn.classList.toggle('is-on', state.micActive);
+    el.toggleMicBtn.setAttribute('aria-pressed', String(state.micActive));
+    el.micStateLabel.textContent = state.micActive ? 'Đang bật' : 'Đang tắt';
+    el.chatMicBtn.classList.toggle('is-on', state.micActive);
+
+    el.toggleCameraBtn.classList.toggle('is-on', state.cameraActive);
+    el.toggleCameraBtn.setAttribute('aria-pressed', String(state.cameraActive));
+    el.cameraStateLabel.textContent = state.cameraActive ? 'Đang bật' : 'Đang tắt';
+
+    const spkOn = state.settings.speakerOn && state.settings.volume > 0;
+    el.toggleSpeakerBtn.classList.toggle('is-on', spkOn);
+    el.toggleSpeakerBtn.setAttribute('aria-pressed', String(spkOn));
+    el.speakerStateLabel.textContent = spkOn ? `Bật (${state.settings.volume}%)` : 'Đang tắt';
+
+    el.toggleInternetBtn.classList.toggle('is-on', state.settings.internetOn);
+    el.toggleInternetBtn.setAttribute('aria-pressed', String(state.settings.internetOn));
+    el.internetStateLabel.textContent = state.settings.internetOn ? (realNet ? 'Đang bật' : 'Không mạng') : 'Đã tắt';
+    el.internetSwitch.checked = state.settings.internetOn;
+
+    el.volumeSlider.value = state.settings.volume;
+    el.volumeReadout.textContent = `${state.settings.volume}%`;
+    el.rateSlider.value = state.settings.rate;
+    el.rateReadout.textContent = `${Number(state.settings.rate).toFixed(2).replace(/\.00$/, '.0')}x`;
+    el.wikiSwitch.checked = state.settings.wikiOn;
+    el.weatherSwitch.checked = state.settings.weatherOn;
+    el.citySelect.value = state.settings.city;
+    el.aiProviderSelect.value = state.settings.aiProvider;
+    el.aiConfigFields.hidden = state.settings.aiProvider === 'local';
+    el.aiEndpointInput.value = state.settings.aiEndpoint || '';
+    el.aiModelInput.value = state.settings.aiModel || '';
+    el.aiKeyInput.value = state.settings.aiKey || '';
+  }
+
+  window.addEventListener('online', () => {
+    updateStatusUI();
+    showToast('Đã kết nối lại Internet');
+  });
+  window.addEventListener('offline', () => {
+    updateStatusUI();
+    showToast('Thiết bị đã mất mạng — chuyển sang chế độ cục bộ');
+  });
+
+  // ==================== SPEAKER / TTS ENGINE ====================
+  let cachedVoices = [];
+  function populateVoices() {
+    if (!('speechSynthesis' in window)) return;
+    cachedVoices = window.speechSynthesis.getVoices() || [];
+    const viVoices = cachedVoices.filter(v => /vi/i.test(v.lang));
+    const otherVoices = cachedVoices.filter(v => !/vi/i.test(v.lang)).slice(0, 12);
+    const list = [...viVoices, ...otherVoices];
+    const current = state.settings.voiceURI;
+    el.voiceSelect.innerHTML = '<option value="">Giọng tiếng Việt mặc định</option>';
+    list.forEach(v => {
+      const opt = document.createElement('option');
+      opt.value = v.voiceURI;
+      opt.textContent = `${v.name} (${v.lang})`;
+      if (v.voiceURI === current) opt.selected = true;
+      el.voiceSelect.appendChild(opt);
+    });
+  }
+  if ('speechSynthesis' in window) {
+    populateVoices();
+    window.speechSynthesis.onvoiceschanged = populateVoices;
+  }
+
+  function stopSpeaking() {
+    if ('speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); } catch (_) {}
+    }
+    state.speaking = false;
+    updateStatusUI();
+  }
+
+  function speakText(text, afterEmo = 'neutral') {
+    if (!state.settings.speakerOn || state.settings.volume <= 0 || !('speechSynthesis' in window)) {
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      const clean = String(text || '').replace(/[*_#`~>]/g, '').replace(/\s+/g, ' ').trim();
+      if (!clean) return;
+      const utter = new SpeechSynthesisUtterance(clean.slice(0, 500));
+      utter.lang = 'vi-VN';
+      utter.volume = Math.max(0, Math.min(1, state.settings.volume / 100));
+      utter.rate = Math.max(0.7, Math.min(1.5, Number(state.settings.rate) || 1));
+
+      let voice = cachedVoices.find(v => v.voiceURI === state.settings.voiceURI);
+      if (!voice) voice = cachedVoices.find(v => /vi[-_]?VN/i.test(v.lang)) || cachedVoices.find(v => /vi/i.test(v.lang));
+      if (voice) utter.voice = voice;
+
+      utter.onstart = () => {
+        state.speaking = true;
+        if (!state.manualEmotion) setEmotion('speaking');
+        updateStatusUI();
+      };
+      utter.onend = () => {
+        state.speaking = false;
+        if (!state.manualEmotion) {
+          setEmotion(state.micActive ? 'listening' : afterEmo, afterEmo !== 'neutral', 2400);
+        }
+        updateStatusUI();
+      };
+      utter.onerror = () => {
+        state.speaking = false;
+        updateStatusUI();
+      };
+      window.speechSynthesis.speak(utter);
+    } catch (_) {
+      state.speaking = false;
+    }
+  }
+
+  function adjustVolume(delta) {
+    const next = Math.max(0, Math.min(100, Number(state.settings.volume) + delta));
+    state.settings.volume = next;
+    if (next > 0) state.settings.speakerOn = true;
+    saveState();
+    updateStatusUI();
+    showToast(`Âm lượng loa: ${next}%`);
+  }
+
+  // ==================== MIC & AUDIO VISUALIZER ====================
+  let recognition = null;
+  let audioCtx = null;
+  let micStream = null;
+  let analyser = null;
+  let micAnimId = null;
+
+  function resetDotsTransform() {
+    el.dotEls.forEach(d => { d.style.transform = ''; });
+  }
+
+  async function startAudioVisualizer() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+    try {
+      micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audioCtx = new AC();
+      const source = audioCtx.createMediaStreamSource(micStream);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 32;
+      source.connect(analyser);
+      const data = new Uint8Array(analyser.frequencyBinCount);
+
+      const tick = () => {
+        if (!state.micActive || !analyser) {
+          resetDotsTransform();
+          return;
+        }
+        analyser.getByteFrequencyData(data);
+        el.dotEls.forEach((dot, i) => {
+          const val = data[i % data.length] || 0;
+          const scale = 0.9 + (val / 255) * 2.2;
+          dot.style.transform = `scaleY(${scale.toFixed(2)})`;
+        });
+        micAnimId = requestAnimationFrame(tick);
+      };
+      micAnimId = requestAnimationFrame(tick);
+    } catch (_) {
+      // Visualizer optional; speech recognition handles its own error message
+    }
+  }
+
+  function stopAudioVisualizer() {
+    if (micAnimId) cancelAnimationFrame(micAnimId);
+    micAnimId = null;
+    if (micStream) {
+      micStream.getTracks().forEach(t => t.stop());
+      micStream = null;
+    }
+    if (audioCtx) {
+      try { audioCtx.close(); } catch (_) {}
+      audioCtx = null;
+    }
+    analyser = null;
+    resetDotsTransform();
+  }
+
+  function stopMic() {
+    state.micActive = false;
+    if (recognition) {
+      try { recognition.stop(); } catch (_) {}
+      recognition = null;
+    }
+    stopAudioVisualizer();
+    if (!state.manualEmotion && !state.speaking && !state.thinking) setEmotion('neutral');
+    updateStatusUI();
+  }
+
+  function startMic() {
+    stopSpeaking();
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      setStatusLine('Trình duyệt chưa hỗ trợ Mic nhận giọng nói — hãy gõ câu hỏi trong ⚙.');
+      showToast('Hãy mở bằng Chrome hoặc gõ tin nhắn trong ⚙ Trò chuyện');
+      return;
+    }
+
+    try {
+      recognition = new SpeechRec();
+      recognition.lang = 'vi-VN';
+      recognition.continuous = false;
+      recognition.interimResults = true;
+      recognition.maxAlternatives = 1;
+
+      recognition.onstart = () => {
+        state.micActive = true;
+        state.manualEmotion = false;
+        setEmotion('listening');
+        setStatusLine('Đang nghe bạn nói...');
+        updateStatusUI();
+        startAudioVisualizer();
+      };
+
+      recognition.onresult = (event) => {
+        let interim = '';
+        let finalText = '';
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const transcript = event.results[i][0].transcript;
+          if (event.results[i].isFinal) finalText += transcript;
+          else interim += transcript;
+        }
+        if (interim) setStatusLine(`“${interim}”`);
+        if (finalText.trim()) {
+          handleUserMessage(finalText.trim(), 'mic');
+        }
+      };
+
+      recognition.onerror = (event) => {
+        const err = event.error || 'unknown';
+        state.micActive = false;
+        stopAudioVisualizer();
+        if (err === 'not-allowed' || err === 'service-not-allowed') {
+          const hint = location.protocol === 'content:' || location.protocol === 'file:'
+            ? 'Lỗi mic: not-allowed (hãy mở qua HTTPS hoặc localhost)'
+            : 'Lỗi mic hoặc chưa cấp quyền: not-allowed';
+          setStatusLine(hint);
+          showToast('Chưa được cấp quyền Mic. Hãy kiểm tra cài đặt trình duyệt.');
+        } else if (err === 'no-speech') {
+          setStatusLine('Chưa nghe thấy giọng nói. Chạm đôi mắt để thử lại.');
+        } else {
+          setStatusLine(`Lỗi mic: ${err}`);
+        }
+        if (!state.manualEmotion) setEmotion('neutral');
+        updateStatusUI();
+      };
+
+      recognition.onend = () => {
+        state.micActive = false;
+        stopAudioVisualizer();
+        if (!state.thinking && !state.speaking && !state.manualEmotion) {
+          setEmotion('neutral');
+        }
+        updateStatusUI();
+      };
+
+      recognition.start();
+    } catch (e) {
+      state.micActive = false;
+      setStatusLine('Không thể bật mic: ' + (e.message || 'unknown'));
+      updateStatusUI();
+    }
+  }
+
+  function toggleMic() {
+    if (state.micActive) {
+      stopMic();
+      setStatusLine('Đã tắt mic.');
+    } else {
+      startMic();
+    }
+  }
+
+  // ==================== CAMERA SPLIT-SCREEN (BOTTOM HALF) ====================
+  let cameraStream = null;
+  let demoAnimId = null;
+
+  function stopDemoCamera() {
+    if (demoAnimId) cancelAnimationFrame(demoAnimId);
+    demoAnimId = null;
+    state.demoCameraActive = false;
+    el.demoVideoCanvas.classList.add('hidden');
+  }
+
+  function startDemoCamera() {
+    el.videoOverlayMsg.hidden = true;
+    el.cameraVideo.classList.add('hidden');
+    el.demoVideoCanvas.classList.remove('hidden');
+    state.demoCameraActive = true;
+    el.videoTag.textContent = 'Xem trước Video';
+    const canvas = el.demoVideoCanvas;
+    const ctx = canvas.getContext('2d');
+    let t = 0;
+
+    function draw() {
+      if (!state.cameraActive || !state.demoCameraActive) return;
+      const w = canvas.clientWidth || 360;
+      const h = canvas.clientHeight || 360;
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      t += 0.025;
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, '#071b24');
+      grad.addColorStop(0.5, '#0b2f3d');
+      grad.addColorStop(1, '#051218');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Clean radar-like camera focus frame
+      ctx.strokeStyle = 'rgba(0, 236, 255, 0.22)';
+      ctx.lineWidth = 1.5;
+      const cx = w / 2, cy = h / 2;
+      const r = Math.min(w, h) * (0.24 + Math.sin(t) * 0.02);
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(0, 236, 255, 0.48)';
+      ctx.beginPath();
+      ctx.arc(cx, cy, r * 0.55, t, t + Math.PI * 0.65);
+      ctx.stroke();
+
+      // Corner brackets
+      const pad = 26, len = 22;
+      ctx.strokeStyle = 'rgba(0, 240, 255, 0.55)';
+      ctx.lineWidth = 2;
+      [[pad, pad, 1, 1], [w - pad, pad, -1, 1], [pad, h - pad, 1, -1], [w - pad, h - pad, -1, -1]].forEach(([x, y, dx, dy]) => {
+        ctx.beginPath();
+        ctx.moveTo(x + len * dx, y);
+        ctx.lineTo(x, y);
+        ctx.lineTo(x, y + len * dy);
+        ctx.stroke();
+      });
+
+      ctx.fillStyle = 'rgba(205, 246, 255, 0.85)';
+      ctx.font = '500 13px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Vùng Video nửa dưới (Chế độ mô phỏng)', cx, cy + r + 26);
+
+      demoAnimId = requestAnimationFrame(draw);
+    }
+    draw();
+  }
+
+  async function startCamera() {
+    el.body.classList.add('camera-active');
+    el.videoPane.hidden = false;
+    state.cameraActive = true;
+    el.videoOverlayMsg.hidden = true;
+    stopDemoCamera();
+    el.cameraVideo.classList.remove('hidden');
+    el.cameraVideo.classList.toggle('mirrored', state.settings.facingMode === 'user');
+    el.videoTag.textContent = state.settings.facingMode === 'user' ? 'Camera trước' : 'Camera sau';
+    updateStatusUI();
+
+    if (cameraStream) {
+      cameraStream.getTracks().forEach(t => t.stop());
+      cameraStream = null;
+    }
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      el.videoErrorText.textContent = 'Trình duyệt hoặc đường dẫn này chưa hỗ trợ mở Camera (cần HTTPS hoặc localhost).';
+      el.videoOverlayMsg.hidden = false;
+      return;
+    }
+
+    try {
+      cameraStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: state.settings.facingMode } },
+        audio: false
+      });
+      el.cameraVideo.srcObject = cameraStream;
+      await el.cameraVideo.play().catch(() => {});
+      setEmotion('happy', true, 1600);
+      setStatusLine('Camera đang mở ở nửa màn hình phía dưới.');
+    } catch (err) {
+      el.videoErrorText.textContent = 'Không thể mở camera (' + (err && err.name ? err.name : 'permission') + '). Hãy cấp quyền hoặc bấm xem trước.';
+      el.videoOverlayMsg.hidden = false;
+    }
+  }
+
+  function stopCamera() {
+    if (cameraStream) {
+      cameraStream.getTracks().forEach(t => t.stop());
+      cameraStream = null;
+    }
+    stopDemoCamera();
+    el.cameraVideo.srcObject = null;
+    state.cameraActive = false;
+    el.body.classList.remove('camera-active');
+    el.videoPane.hidden = true;
+    updateStatusUI();
+    setStatusLine('Đã tắt camera.');
+  }
+
+  function toggleCamera() {
+    if (state.cameraActive) stopCamera();
+    else startCamera();
+  }
+
+  function flipCamera() {
+    state.settings.facingMode = state.settings.facingMode === 'user' ? 'environment' : 'user';
+    saveState();
+    if (state.cameraActive) startCamera();
+  }
+
+  async function captureAndAnalyzeFrame() {
+    const canvas = el.videoCanvas;
+    let width = 320, height = 240;
+    let sourceEl = null;
+
+    if (state.demoCameraActive) {
+      sourceEl = el.demoVideoCanvas;
+      width = sourceEl.width || 320;
+      height = sourceEl.height || 240;
+    } else if (cameraStream && el.cameraVideo.videoWidth > 0) {
+      sourceEl = el.cameraVideo;
+      width = el.cameraVideo.videoWidth;
+      height = el.cameraVideo.videoHeight;
+    } else {
+      showToast('Chưa có khung hình camera để chụp!');
+      return;
+    }
+
+    const scale = Math.min(1, 512 / Math.max(width, height));
+    canvas.width = Math.round(width * scale);
+    canvas.height = Math.round(height * scale);
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(sourceEl, 0, 0, canvas.width, canvas.height);
+    state.lastSnapshotDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+
+    // Quick local lighting analysis
+    const px = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    let lumSum = 0, rSum = 0, gSum = 0, bSum = 0, count = 0;
+    for (let i = 0; i < px.length; i += 16) {
+      rSum += px[i]; gSum += px[i + 1]; bSum += px[i + 2];
+      lumSum += 0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2];
+      count++;
+    }
+    const avgLum = Math.round(lumSum / Math.max(1, count));
+    const tone = avgLum > 165 ? 'khá sáng' : avgLum > 85 ? 'đủ sáng' : 'hơi tối';
+    const r = rSum / count, g = gSum / count, b = bSum / count;
+    const dominant = b > r && b > g ? 'xanh dương/lạnh' : r > g && r > b ? 'ấm/đỏ cam' : 'xanh lá/trung tính';
+
+    const promptMsg = state.settings.aiProvider !== 'local' && state.settings.aiKey && isOnlineActive()
+      ? 'Hãy mô tả những gì bạn thấy trong ảnh camera này bằng tiếng Việt ngắn gọn.'
+      : null;
+
+    if (promptMsg) {
+      await handleUserMessage(promptMsg, 'camera');
+    } else {
+      const reply = `Tôi đã chụp khung hình camera (${width}×${height}px). Ánh sáng hiện tại ${tone} (mức ${avgLum}/255), tông màu chủ đạo ${dominant}. Bạn có thể gắn API Key Gemini/OpenAI trong mục Web & Xuất để tôi nhận diện đồ vật chi tiết hơn.`;
+      addMessage('user', '[Chụp ảnh từ Camera]', 'neutral', 'Camera');
+      addMessage('bot', reply, 'surprised', 'Camera cục bộ');
+      setEmotion('surprised', true, 2200);
+      setStatusLine(reply);
+      speakText(reply, 'happy');
+      showToast('Đã chụp & phân tích khung hình!');
+    }
+  }
+
+  // ==================== CONVERSATIONS & TOPICS ====================
+  function getActiveTopic() {
+    let t = state.topics.find(x => x.id === state.activeTopicId);
+    if (!t) {
+      t = createWelcomeTopic();
+      state.topics.unshift(t);
+      state.activeTopicId = t.id;
+      saveState();
+    }
+    return t;
+  }
+
+  function addMessage(role, text, emotion = 'neutral', source = '') {
+    const topic = getActiveTopic();
+    const msg = {
+      id: 'msg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      role,
+      text,
+      emotion,
+      source,
+      ts: Date.now()
+    };
+    topic.messages.push(msg);
+    topic.updatedAt = msg.ts;
+
+    // Auto-title new topic from first user question
+    if (role === 'user' && topic.title === 'Mục trò chuyện mới') {
+      topic.title = text.slice(0, 34) + (text.length > 34 ? '…' : '');
+    }
+
+    saveState();
+    renderTopicsList();
+    renderActiveMessages();
+    return msg;
+  }
+
+  function createNewTopic(openDetail = true) {
+    const now = Date.now();
+    const topic = {
+      id: 'topic_' + now,
+      title: 'Mục trò chuyện mới',
+      createdAt: now,
+      updatedAt: now,
+      messages: []
+    };
+    state.topics.unshift(topic);
+    state.activeTopicId = topic.id;
+    saveState();
+    if (openDetail) state.chatView = 'detail';
+    renderChatTab();
+    showToast('Đã tạo mục trò chuyện mới');
+  }
+
+  function deleteTopic(id) {
+    state.topics = state.topics.filter(t => t.id !== id);
+    if (!state.topics.length) {
+      const fresh = createWelcomeTopic();
+      state.topics.push(fresh);
+      state.activeTopicId = fresh.id;
+      state.chatView = 'list';
+    } else if (state.activeTopicId === id) {
+      state.activeTopicId = state.topics[0].id;
+      state.chatView = 'list';
+    }
+    saveState();
+    renderChatTab();
+    showToast('Đã xóa mục trò chuyện');
+  }
+
+  function deleteMessage(msgId) {
+    const topic = getActiveTopic();
+    topic.messages = topic.messages.filter(m => m.id !== msgId);
+    topic.updatedAt = Date.now();
+    saveState();
+    renderTopicsList();
+    renderActiveMessages();
+    showToast('Đã xóa câu hỏi/tin nhắn');
+  }
+
+  // ==================== SAFE MATH HELPER ====================
+  function trySafeMath(text) {
+    let expr = text.toLowerCase()
+      .replace(/tính|bao nhiêu|bằng mấy|bằng|kết quả/g, '')
+      .replace(/cộng/g, '+')
+      .replace(/trừ/g, '-')
+      .replace(/nhân|×|x(?=\s*\d)/g, '*')
+      .replace(/chia|÷/g, '/')
+      .replace(/,/g, '.')
+      .replace(/[^\d+\-*/().%\s]/g, '')
+      .trim();
+    if (!expr || !/\d/.test(expr) || !/[+\-*/]/.test(expr)) return null;
+    if (!/^[\d+\-*/().%\s]+$/.test(expr)) return null;
+    try {
+      const val = Function('"use strict"; return (' + expr + ');')();
+      if (typeof val === 'number' && Number.isFinite(val)) {
+        return Number.isInteger(val) ? String(val) : String(Number(val.toFixed(4)));
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  // ==================== INTERNET SOURCES & AI BRAIN ====================
+  async function fetchWeather() {
+    const [lat, lon, cityName] = (state.settings.city || '21.0285,105.8542,Hà Nội').split(',');
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=auto`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('weather_failed');
+    const data = await res.json();
+    const c = data.current || {};
+    const codeMap = {
+      0: 'trời quang đãng', 1: 'ít mây', 2: 'có mây rải rác', 3: 'nhiều mây',
+      45: 'có sương mù', 51: 'mưa phùn nhẹ', 61: 'mưa nhẹ', 63: 'mưa vừa',
+      65: 'mưa to', 80: 'mưa rào nhẹ', 95: 'có dông'
+    };
+    const desc = codeMap[c.weather_code] || 'ổn định';
+    return `Thời tiết tại ${cityName || 'khu vực đã chọn'} hiện tại: ${Math.round(c.temperature_2m)}°C, ${desc}, độ ẩm ${c.relative_humidity_2m}%, gió ${c.wind_speed_10m} km/h.`;
+  }
+
+  async function fetchWikipediaSummary(query) {
+    const cleaned = query
+      .replace(/là gì|la gi|ở đâu|o dau|ai là|ai la|tìm hiểu về|giải thích|cho tôi biết về|nói về|hãy cho biết|là ai|\?/gi, '')
+      .trim();
+    if (!cleaned || cleaned.length < 2) return null;
+    const searchUrl = `https://vi.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(cleaned)}&srlimit=1&utf8=1&format=json&origin=*`;
+    const sRes = await fetch(searchUrl);
+    if (!sRes.ok) return null;
+    const sJson = await sRes.json();
+    const first = sJson?.query?.search?.[0];
+    if (!first) return null;
+
+    const sumUrl = `https://vi.wikipedia.org/w/api.php?action=query&prop=extracts&exintro=1&explaintext=1&exsentences=3&titles=${encodeURIComponent(first.title)}&format=json&origin=*`;
+    const eRes = await fetch(sumUrl);
+    if (!eRes.ok) return null;
+    const eJson = await eRes.json();
+    const pages = eJson?.query?.pages || {};
+    const page = Object.values(pages)[0];
+    if (!page || !page.extract) return null;
+    return {
+      title: page.title,
+      text: page.extract.trim()
+    };
+  }
+
+  async function callExternalAI(userText, localHits, includeImage) {
+    const { aiProvider, aiKey, aiEndpoint, aiModel } = state.settings;
+    if (!aiKey) throw new Error('missing_key');
+
+    const memoryContext = localHits.length
+      ? '\n\nDữ liệu tham khảo từ bộ nhớ điện thoại người dùng:\n' +
+        localHits.map(h => `- [${h.item.folder}/${h.item.name}]: ${h.snippet}`).join('\n')
+      : '';
+
+    const systemPrompt = 'Bạn là Jarvis Mini, một bot AI trợ lý tiếng Việt thân thiện có đôi mắt biểu cảm trên điện thoại. Trả lời ngắn gọn, tự nhiên, rõ ràng, dễ đọc thành tiếng.' + memoryContext;
+
+    const history = getActiveTopic().messages.slice(-8).map(m => ({
+      role: m.role === 'bot' ? 'assistant' : 'user',
+      content: m.text
+    }));
+
+    if (aiProvider === 'gemini') {
+      const model = (aiModel || 'gemini-2.5-flash').trim();
+      const base = (aiEndpoint || 'https://generativelanguage.googleapis.com/v1beta/models').replace(/\/$/, '');
+      const url = `${base}/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(aiKey)}`;
+      const parts = [{ text: userText }];
+      if (includeImage && state.lastSnapshotDataUrl) {
+        const b64 = state.lastSnapshotDataUrl.split(',')[1];
+        if (b64) parts.push({ inline_data: { mime_type: 'image/jpeg', data: b64 } });
+      }
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: systemPrompt }] },
+          contents: [
+            ...history.slice(0, -1).map(h => ({ role: h.role === 'assistant' ? 'model' : 'user', parts: [{ text: h.content }] })),
+            { role: 'user', parts }
+          ]
+        })
+      });
+      if (!res.ok) throw new Error('Gemini API HTTP ' + res.status);
+      const data = await res.json();
+      const out = data?.candidates?.[0]?.content?.parts?.map(p => p.text).filter(Boolean).join('\n');
+      if (!out) throw new Error('empty_response');
+      return { text: out.trim(), source: `Gemini (${model})` };
+    }
+
+    if (aiProvider === 'openai') {
+      const url = (aiEndpoint || 'https://api.openai.com/v1/chat/completions').trim();
+      const model = (aiModel || 'gpt-4o-mini').trim();
+      let userContent = userText;
+      if (includeImage && state.lastSnapshotDataUrl) {
+        userContent = [
+          { type: 'text', text: userText },
+          { type: 'image_url', image_url: { url: state.lastSnapshotDataUrl } }
+        ];
+      }
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${aiKey}`
+        },
+        body: JSON.stringify({
+          model,
+          messages: [
+            { role: 'system', content: systemPrompt },
+            ...history.slice(0, -1),
+            { role: 'user', content: userContent }
+          ]
+        })
+      });
+      if (!res.ok) throw new Error('OpenAI API HTTP ' + res.status);
+      const data = await res.json();
+      const out = data?.choices?.[0]?.message?.content;
+      if (!out) throw new Error('empty_response');
+      return { text: String(out).trim(), source: `AI (${model})` };
+    }
+    throw new Error('unsupported');
+  }
+
+  function handleDirectCommand(raw) {
+    const n = normalizeVi(raw);
+
+    if (/^(bat|mo) camera|bat video|mo video/.test(n)) {
+      startCamera();
+      return { text: 'Đã bật camera ở nửa màn hình phía dưới rồi nhé!', emotion: 'happy', source: 'Lệnh hệ thống' };
+    }
+    if (/^(tat|dong) camera|tat video/.test(n)) {
+      stopCamera();
+      return { text: 'Đã tắt camera. Tôi quay lại toàn màn hình rồi!', emotion: 'neutral', source: 'Lệnh hệ thống' };
+    }
+    if (/doi camera|camera sau|camera truoc/.test(n)) {
+      flipCamera();
+      return { text: `Đã chuyển sang ${state.settings.facingMode === 'user' ? 'camera trước' : 'camera sau'}.`, emotion: 'happy', source: 'Lệnh hệ thống' };
+    }
+    if (/tang am luong|noi to len|to hon/.test(n)) {
+      adjustVolume(15);
+      return { text: `Đã tăng âm lượng lên ${state.settings.volume}%.`, emotion: 'happy', source: 'Lệnh hệ thống' };
+    }
+    if (/giam am luong|noi nho lai|nho hon/.test(n)) {
+      adjustVolume(-15);
+      return { text: `Đã giảm âm lượng xuống ${state.settings.volume}%.`, emotion: 'neutral', source: 'Lệnh hệ thống' };
+    }
+    if (/tat tieng|tat loa|im lang/.test(n)) {
+      state.settings.speakerOn = false;
+      saveState(); updateStatusUI();
+      return { text: 'Đã tắt tiếng loa.', emotion: 'sleepy', source: 'Lệnh hệ thống' };
+    }
+    if (/bat tieng|bat loa/.test(n)) {
+      state.settings.speakerOn = true;
+      if (state.settings.volume === 0) state.settings.volume = 60;
+      saveState(); updateStatusUI();
+      return { text: `Đã bật lại loa ở mức ${state.settings.volume}%.`, emotion: 'happy', source: 'Lệnh hệ thống' };
+    }
+    if (/tat mang|tat internet|ngat internet|che do offline/.test(n)) {
+      state.settings.internetOn = false;
+      saveState(); updateStatusUI();
+      return { text: 'Đã tắt kết nối Internet. Tôi chỉ dùng dữ liệu lưu trên máy.', emotion: 'neutral', source: 'Lệnh hệ thống' };
+    }
+    if (/bat mang|bat internet|che do online/.test(n)) {
+      state.settings.internetOn = true;
+      saveState(); updateStatusUI();
+      return { text: 'Đã bật kết nối Internet để tăng nguồn thông tin!', emotion: 'happy', source: 'Lệnh hệ thống' };
+    }
+    if (/mo cai dat|mo setting/.test(n)) {
+      openDrawer('controls');
+      return { text: 'Đã mở bảng cài đặt hình bánh răng.', emotion: 'neutral', source: 'Lệnh hệ thống' };
+    }
+    if (/dong cai dat|dong setting/.test(n)) {
+      closeDrawer();
+      return { text: 'Đã đóng bảng cài đặt.', emotion: 'neutral', source: 'Lệnh hệ thống' };
+    }
+    if (/may gio|bay gio la may gio|gio hien tai/.test(n)) {
+      const now = new Date();
+      return {
+        text: `Bây giờ là ${now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}, ngày ${now.toLocaleDateString('vi-VN')}.`,
+        emotion: 'happy',
+        source: 'Đồng hồ máy'
+      };
+    }
+    if (/hom nay ngay may|ngay bao nhieu|thu may/.test(n)) {
+      const now = new Date();
+      return {
+        text: `Hôm nay là ${now.toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}.`,
+        emotion: 'neutral',
+        source: 'Đồng hồ máy'
+      };
+    }
+    // Emotion test commands
+    if (/bieu cam vui|cuoi len|vui len/.test(n)) return { text: 'Hehe, tôi đang rất vui đây!', emotion: 'happy', source: 'Cảm xúc' };
+    if (/bieu cam buon|buon di/.test(n)) return { text: 'Ôi, tôi hơi buồn một chút...', emotion: 'sad', source: 'Cảm xúc' };
+    if (/bieu cam yeu|tha tim/.test(n)) return { text: 'Gửi bạn thật nhiều trái tim nè!', emotion: 'love', source: 'Cảm xúc' };
+    if (/bieu cam gian|tuc gian/.test(n)) return { text: 'Hừm, tôi đang nghiêm túc đấy nhé!', emotion: 'angry', source: 'Cảm xúc' };
+    if (/bieu cam ngac nhien/.test(n)) return { text: 'Ồ! Thật bất ngờ quá!', emotion: 'surprised', source: 'Cảm xúc' };
+    if (/di ngu|buon ngu/.test(n)) return { text: 'Khò... tôi nghỉ ngơi một chút nhé.', emotion: 'sleepy', source: 'Cảm xúc' };
+
+    const mathVal = trySafeMath(raw);
+    if (mathVal !== null) {
+      return { text: `Kết quả là ${mathVal}.`, emotion: 'happy', source: 'Máy tính cục bộ' };
+    }
+    return null;
+  }
+
+  async function handleUserMessage(rawText, origin = 'text') {
+    const text = String(rawText || '').trim();
+    if (!text) return;
+
+    state.manualEmotion = false;
+    addMessage('user', text, detectEmotionFromText(text), origin === 'mic' ? 'Mic' : origin === 'camera' ? 'Camera' : 'Nhập tay');
+    setStatusLine(`Bạn: “${text}”`);
+
+    // 1. Direct commands
+    const cmd = handleDirectCommand(text);
+    if (cmd) {
+      addMessage('bot', cmd.text, cmd.emotion, cmd.source);
+      setEmotion(cmd.emotion, true, 3200);
+      setStatusLine(cmd.text);
+      speakText(cmd.text, cmd.emotion);
+      return;
+    }
+
+    // 2. Search local phone memory
+    const localHits = searchMemory(text, 3);
+    state.thinking = true;
+    setEmotion('thinking');
+    updateStatusUI();
+    setStatusLine('Đang suy nghĩ...');
+
+    let replyText = '';
+    let replySource = 'Jarvis cục bộ';
+    let replyEmotion = detectEmotionFromText(text);
+
+    try {
+      const online = isOnlineActive();
+      const n = normalizeVi(text);
+
+      // 3. External configured AI API (Gemini / OpenAI)
+      if (online && state.settings.aiProvider !== 'local' && state.settings.aiKey) {
+        try {
+          const aiRes = await callExternalAI(text, localHits, origin === 'camera');
+          replyText = aiRes.text;
+          replySource = aiRes.source;
+          replyEmotion = detectEmotionFromText(replyText);
+        } catch (err) {
+          showToast('Lỗi API AI, chuyển sang trả lời nội bộ');
+        }
+      }
+
+      // 4. Weather query via Open-Meteo
+      if (!replyText && online && state.settings.weatherOn && /(thoi tiet|nhiet do|troi mua|troi nang|do am)/.test(n)) {
+        try {
+          replyText = await fetchWeather();
+          replySource = 'Internet · Open-Meteo';
+          replyEmotion = 'happy';
+        } catch (_) {}
+      }
+
+      // 5. Local phone folder knowledge hit
+      if (!replyText && localHits.length > 0 && localHits[0].score >= 3) {
+        const best = localHits[0];
+        replyText = `Theo thư mục “${best.item.folder}/${best.item.name}” trong bộ nhớ máy:\n${best.snippet}`;
+        if (localHits.length > 1) {
+          replyText += `\n\n(Ngoài ra còn liên quan tới: ${localHits.slice(1).map(h => h.item.name).join(', ')})`;
+        }
+        replySource = `Bộ nhớ máy (${best.item.name})`;
+        replyEmotion = 'happy';
+      }
+
+      // 6. Wikipedia Vietnamese lookup if Internet ON
+      if (!replyText && online && state.settings.wikiOn && text.length >= 4 && !/(chao|hello|hi|tam biet|cam on|khoe khong|ten gi)/.test(n)) {
+        try {
+          const wiki = await fetchWikipediaSummary(text);
+          if (wiki && wiki.text) {
+            replyText = wiki.text;
+            replySource = `Internet · Wikipedia (${wiki.title})`;
+            replyEmotion = 'surprised';
+          }
+        } catch (_) {}
+      }
+
+      // 7. Friendly built-in Vietnamese brain
+      if (!replyText) {
+        if (/(chao|hello|hi|hey)/.test(n)) {
+          replyText = 'Chào bạn! Hôm nay bạn muốn tôi hỗ trợ gì nào?';
+          replyEmotion = 'happy';
+        } else if (/(ten gi|ban la ai|gioi thieu)/.test(n)) {
+          replyText = 'Tôi là Jarvis Mini, bot AI chạy ngay trên điện thoại của bạn. Tôi có thể nghe, nói, mở camera nửa màn hình, đọc dữ liệu từ thư mục máy và tra cứu Internet khi bật mạng.';
+          replyEmotion = 'happy';
+        } else if (/(khoe khong|on khong)/.test(n)) {
+          replyText = 'Đôi mắt tôi vẫn sáng rực và sẵn sàng giúp bạn đây! Còn bạn thì sao?';
+          replyEmotion = 'love';
+        } else if (/(cam on|thank)/.test(n)) {
+          replyText = 'Không có gì đâu! Luôn sẵn sàng đồng hành cùng bạn.';
+          replyEmotion = 'love';
+        } else if (/(ke chuyen cuoi|chuyen cuoi|hai huoc)/.test(n)) {
+          const jokes = [
+            'Hỏi: Vì sao con cá không bao giờ nói dối? Đáp: Vì ai nhìn cũng thấy… trong suốt!',
+            'Robot vào quán cà phê: “Cho tôi một ly RAM nóng ít bug nhé!”',
+            'Hôm nay tôi thử chớp mắt 1.000 lần cho giống người, giờ thấy tỉnh táo hẳn luôn!'
+          ];
+          replyText = jokes[Math.floor(Math.random() * jokes.length)];
+          replyEmotion = 'happy';
+        } else if (!state.settings.internetOn) {
+          replyText = `Hiện đang tắt Internet nên tôi chưa tìm trực tuyến cho “${text}”. Tôi đã lưu câu hỏi này vào mục trò chuyện; bạn có thể thêm tệp vào Bộ nhớ máy hoặc bật Internet trong nút ⚙.`;
+          replySource = 'Offline · Cục bộ';
+          replyEmotion = 'thinking';
+        } else {
+          replyText = `Tôi đã lưu câu hỏi “${text}” vào mục trò chuyện. Bạn có thể thêm tài liệu vào tab Bộ nhớ hoặc gắn API Key Gemini/OpenAI trong mục Web & Xuất để tôi trả lời chuyên sâu hơn.`;
+          replyEmotion = 'thinking';
+        }
+      }
+    } finally {
+      state.thinking = false;
+      updateStatusUI();
+    }
+
+    addMessage('bot', replyText, replyEmotion, replySource);
+    setEmotion(replyEmotion, true, 3200);
+    setStatusLine(replyText);
+    speakText(replyText, replyEmotion);
+  }
+
+  // ==================== RENDERING UI ====================
+  function renderTopicsList() {
+    el.topicsCountLabel.textContent = `${state.topics.length} mục trò chuyện`;
+    if (!state.topics.length) {
+      el.topicsList.innerHTML = '<div class="empty-state">Chưa có mục trò chuyện nào. Bấm “+ Mục mới” để bắt đầu.</div>';
+      return;
+    }
+
+    el.topicsList.innerHTML = '';
+    state.topics.forEach(topic => {
+      const card = document.createElement('div');
+      card.className = 'list-card' + (topic.id === state.activeTopicId ? ' is-active' : '');
+
+      const qCount = topic.messages.filter(m => m.role === 'user').length;
+      const lastMsg = topic.messages[topic.messages.length - 1];
+
+      const main = document.createElement('div');
+      main.className = 'list-card-main';
+      main.innerHTML = `
+        <div class="list-card-title">${escapeHtml(topic.title)}</div>
+        <div class="list-card-sub">${qCount} câu hỏi · ${escapeHtml(lastMsg ? lastMsg.text.slice(0, 48) : 'Chưa có tin nhắn')}</div>
+      `;
+      main.addEventListener('click', () => {
+        state.activeTopicId = topic.id;
+        state.chatView = 'detail';
+        saveState();
+        renderChatTab();
+      });
+
+      const actions = document.createElement('div');
+      actions.className = 'list-card-actions';
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'icon-danger-btn';
+      delBtn.title = 'Xóa mục trò chuyện';
+      delBtn.setAttribute('aria-label', 'Xóa mục trò chuyện');
+      delBtn.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>';
+      delBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        deleteTopic(topic.id);
+      });
+
+      actions.appendChild(delBtn);
+      card.appendChild(main);
+      card.appendChild(actions);
+      el.topicsList.appendChild(card);
+    });
+  }
+
+  function renderActiveMessages() {
+    const topic = getActiveTopic();
+    el.activeTopicTitle.value = topic.title;
+    if (!topic.messages.length) {
+      el.messagesList.innerHTML = '<div class="empty-state">Chưa có câu hỏi nào trong mục này. Hãy nhập hoặc bấm Mic để hỏi Jarvis!</div>';
+      return;
+    }
+
+    el.messagesList.innerHTML = '';
+    topic.messages.forEach(msg => {
+      const bubble = document.createElement('div');
+      bubble.className = 'msg-bubble ' + (msg.role === 'user' ? 'user' : 'bot');
+
+      const header = document.createElement('div');
+      header.className = 'msg-header';
+      header.innerHTML = `<span>${msg.role === 'user' ? 'Bạn' : 'Jarvis'} · ${formatTime(msg.ts)}</span>`;
+
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'msg-del-btn';
+      del.textContent = 'Xóa';
+      del.title = 'Xóa câu hỏi/tin nhắn này';
+      del.addEventListener('click', () => deleteMessage(msg.id));
+      header.appendChild(del);
+
+      const textEl = document.createElement('div');
+      textEl.className = 'msg-text';
+      textEl.textContent = msg.text;
+
+      bubble.appendChild(header);
+      bubble.appendChild(textEl);
+
+      if (msg.source) {
+        const src = document.createElement('div');
+        src.className = 'msg-source-tag';
+        src.textContent = msg.source;
+        bubble.appendChild(src);
+      }
+
+      el.messagesList.appendChild(bubble);
+    });
+    el.messagesList.scrollTop = el.messagesList.scrollHeight;
+  }
+
+  function renderChatTab() {
+    const showList = state.chatView === 'list';
+    el.chatListView.hidden = !showList;
+    el.chatDetailView.hidden = showList;
+    renderTopicsList();
+    if (!showList) renderActiveMessages();
+  }
+
+  function renderMemoryList() {
+    const q = normalizeVi(el.memorySearchInput.value || '');
+    const filtered = state.memoryItems.filter(item => {
+      if (!q) return true;
+      return normalizeVi(`${item.folder} ${item.name} ${item.content}`).includes(q);
+    });
+
+    const folderMap = new Map();
+    filtered.forEach(item => {
+      const f = item.folder || 'Chung';
+      if (!folderMap.has(f)) folderMap.set(f, []);
+      folderMap.get(f).push(item);
+    });
+
+    const totalFolders = new Set(state.memoryItems.map(i => i.folder || 'Chung')).size;
+    el.memoryStats.textContent = `${state.memoryItems.length} nội dung • ${totalFolders} thư mục`;
+
+    if (!filtered.length) {
+      el.memoryList.innerHTML = `<div class="empty-state">${state.memoryItems.length ? 'Không tìm thấy nội dung phù hợp.' : 'Chưa có tệp/thư mục nào. Bấm “+ Thêm tệp”, “+ Thêm thư mục” hoặc “+ Ghi chú”.'}</div>`;
+      return;
+    }
+
+    el.memoryList.innerHTML = '';
+    folderMap.forEach((items, folderName) => {
+      const group = document.createElement('div');
+      group.className = 'folder-group';
+
+      const header = document.createElement('div');
+      header.className = 'folder-header';
+      header.innerHTML = `<span>📁 ${escapeHtml(folderName)} (${items.length})</span>`;
+
+      const delFolderBtn = document.createElement('button');
+      delFolderBtn.type = 'button';
+      delFolderBtn.className = 'link-btn';
+      delFolderBtn.style.color = '#ff8e9b';
+      delFolderBtn.textContent = 'Xóa thư mục';
+      delFolderBtn.addEventListener('click', async () => {
+        for (const it of items) await dbDelete(STORE_FILES, it.id);
+        await loadMemoryItems();
+        showToast(`Đã xóa thư mục “${folderName}”`);
+      });
+      header.appendChild(delFolderBtn);
+      group.appendChild(header);
+
+      items.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'list-card';
+
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.className = 'checkbox-toggle';
+        cb.checked = item.enabled !== false;
+        cb.title = 'Cho phép bot sử dụng nội dung này';
+        cb.addEventListener('change', async () => {
+          item.enabled = cb.checked;
+          await dbPut(STORE_FILES, item);
+        });
+
+        const main = document.createElement('div');
+        main.className = 'list-card-main';
+        main.innerHTML = `
+          <div class="list-card-title">${escapeHtml(item.name)}</div>
+          <div class="list-card-sub">${item.kind === 'note' ? 'Ghi chú' : item.kind === 'image' ? 'Hình ảnh' : formatBytes(item.size)} · ${formatTime(item.updatedAt)}</div>
+        `;
+        main.addEventListener('click', () => {
+          el.previewTitle.textContent = item.name;
+          el.previewMeta.textContent = `Thư mục: ${item.folder} · ${formatBytes(item.size)}`;
+          el.previewBody.textContent = item.content || '(Tệp không có nội dung văn bản)';
+          el.memoryPreview.hidden = false;
+        });
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'icon-danger-btn';
+        delBtn.title = 'Xóa nội dung này';
+        delBtn.setAttribute('aria-label', 'Xóa nội dung này');
+        delBtn.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>';
+        delBtn.addEventListener('click', async () => {
+          await dbDelete(STORE_FILES, item.id);
+          await loadMemoryItems();
+          el.memoryPreview.hidden = true;
+          showToast(`Đã xóa “${item.name}”`);
+        });
+
+        card.appendChild(cb);
+        card.appendChild(main);
+        card.appendChild(delBtn);
+        group.appendChild(card);
+      });
+
+      el.memoryList.appendChild(group);
+    });
+  }
+
+  function renderCustomSources() {
+    const list = state.settings.customSources || [];
+    if (!list.length) {
+      el.sourcesList.innerHTML = '<div class="section-meta" style="padding:4px 2px;">Chưa thêm nguồn web tùy chỉnh.</div>';
+      return;
+    }
+    el.sourcesList.innerHTML = '';
+    list.forEach((url, idx) => {
+      const card = document.createElement('div');
+      card.className = 'list-card';
+      const main = document.createElement('div');
+      main.className = 'list-card-main';
+      main.innerHTML = `<div class="list-card-title" style="font-size:12.5px;font-weight:500;">${escapeHtml(url)}</div>`;
+      main.addEventListener('click', () => window.open(url, '_blank', 'noopener'));
+
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'icon-danger-btn';
+      del.textContent = '×';
+      del.title = 'Xóa nguồn web';
+      del.addEventListener('click', () => {
+        state.settings.customSources.splice(idx, 1);
+        saveState();
+        renderCustomSources();
+        showToast('Đã xóa nguồn web');
+      });
+
+      card.appendChild(main);
+      card.appendChild(del);
+      el.sourcesList.appendChild(card);
+    });
+  }
+
+  // ==================== DRAWER NAVIGATION ====================
+  function switchTab(tabName) {
+    state.activeTab = tabName;
+    el.tabBtns.forEach(btn => {
+      const active = btn.dataset.tab === tabName;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    Object.entries(el.tabPanels).forEach(([name, panel]) => {
+      panel.hidden = name !== tabName;
+      panel.classList.toggle('active', name === tabName);
+    });
+    if (tabName === 'chats') renderChatTab();
+    if (tabName === 'memory') renderMemoryList();
+    if (tabName === 'web') renderCustomSources();
+  }
+
+  function openDrawer(tab = null) {
+    el.drawerBackdrop.hidden = false;
+    el.settingsDrawer.hidden = false;
+    updateStatusUI();
+    switchTab(tab || state.activeTab);
+  }
+
+  function closeDrawer() {
+    el.drawerBackdrop.hidden = true;
+    el.settingsDrawer.hidden = true;
+  }
+
+  // ==================== PWA INSTALL & EXPORT ====================
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    state.deferredPrompt = e;
+    el.installPwaBtn.textContent = '📲 Cài Jarvis Mini ra màn hình chính';
+  });
+
+  window.addEventListener('appinstalled', () => {
+    state.deferredPrompt = null;
+    showToast('Đã cài đặt Jarvis Mini ra màn hình chính!');
+  });
+
+  async function triggerInstallPWA() {
+    if (state.deferredPrompt) {
+      state.deferredPrompt.prompt();
+      const choice = await state.deferredPrompt.userChoice;
+      if (choice.outcome === 'accepted') showToast('Đang thêm Jarvis Mini ra màn hình...');
+      state.deferredPrompt = null;
+      return;
+    }
+    showToast('Mở menu trình duyệt (⋮ hoặc Chia sẻ) → “Thêm vào màn hình chính”', 4200);
+  }
+
+  async function exportStandaloneHTML() {
+    try {
+      // If running inside bundled standalone file, serialize current document directly
+      let htmlOutput = '';
+      if (document.querySelector('style[data-inline-bundle]')) {
+        htmlOutput = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      } else {
+        const [cssRes, jsRes] = await Promise.all([
+          fetch('./styles.css').then(r => r.text()),
+          fetch('./app.js').then(r => r.text())
+        ]);
+        const docClone = document.documentElement.cloneNode(true);
+        const link = docClone.querySelector('link[href="./styles.css"]');
+        if (link) {
+          const st = document.createElement('style');
+          st.setAttribute('data-inline-bundle', 'true');
+          st.textContent = cssRes;
+          link.replaceWith(st);
+        }
+        const sc = docClone.querySelector('script[src="./app.js"]');
+        if (sc) {
+          const inlineSc = document.createElement('script');
+          inlineSc.textContent = jsRes;
+          sc.replaceWith(inlineSc);
+        }
+        htmlOutput = '<!DOCTYPE html>\n' + docClone.outerHTML;
+      }
+      const blob = new Blob([htmlOutput], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'jarvis-mini.html';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Đã tải file jarvis-mini.html!');
+    } catch (_) {
+      showToast('Không xuất được file tự động trên đường dẫn này.');
+    }
+  }
+
+  async function exportBackupJSON() {
+    const payload = {
+      app: 'Jarvis Mini',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      settings: { ...state.settings, aiKey: '' },
+      topics: state.topics,
+      memoryItems: state.memoryItems
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `jarvis-mini-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast('Đã xuất bản sao lưu JSON (không gồm API key)');
+  }
+
+  async function importBackupJSON(file) {
+    if (!file) return;
+    try {
+      const data = JSON.parse(await file.text());
+      if (Array.isArray(data.topics) && data.topics.length) {
+        state.topics = data.topics;
+        state.activeTopicId = data.topics[0].id;
+      }
+      if (data.settings) {
+        const keepKey = state.settings.aiKey;
+        state.settings = { ...state.settings, ...data.settings, aiKey: data.settings.aiKey || keepKey };
+      }
+      if (Array.isArray(data.memoryItems)) {
+        for (const item of data.memoryItems) {
+          if (item && item.id) await dbPut(STORE_FILES, item);
+        }
+        await loadMemoryItems();
+      }
+      saveState();
+      updateStatusUI();
+      renderChatTab();
+      renderCustomSources();
+      showToast('Đã nhập bản sao lưu thành công!');
+    } catch (_) {
+      showToast('Tệp sao lưu JSON không hợp lệ.');
+    }
+  }
+
+  // ==================== EVENT LISTENERS ====================
+  el.settingsBtn.addEventListener('click', () => openDrawer());
+  el.statusPill.addEventListener('click', () => openDrawer('web'));
+  el.captionBar.addEventListener('click', (e) => {
+    e.stopPropagation();
+    state.chatView = 'detail';
+    openDrawer('chats');
+  });
+  el.closeDrawerBtn.addEventListener('click', closeDrawer);
+  el.drawerBackdrop.addEventListener('click', closeDrawer);
+
+  // Tap eyes -> playful blink + toggle mic
+  el.eyeStage.addEventListener('click', () => {
+    el.body.classList.add('is-blinking');
+    setTimeout(() => el.body.classList.remove('is-blinking'), 110);
+    toggleMic();
+  });
+
+  el.tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+
+  // Controls Tab
+  el.toggleMicBtn.addEventListener('click', toggleMic);
+  el.chatMicBtn.addEventListener('click', toggleMic);
+  el.toggleCameraBtn.addEventListener('click', toggleCamera);
+  el.closeCameraBtn.addEventListener('click', stopCamera);
+  el.flipCameraBtn.addEventListener('click', flipCamera);
+  el.snapCameraBtn.addEventListener('click', captureAndAnalyzeFrame);
+  el.retryCameraBtn.addEventListener('click', startCamera);
+  el.demoCameraBtn.addEventListener('click', startDemoCamera);
+
+  el.toggleSpeakerBtn.addEventListener('click', () => {
+    state.settings.speakerOn = !state.settings.speakerOn;
+    if (!state.settings.speakerOn) stopSpeaking();
+    else if (state.settings.volume === 0) state.settings.volume = 65;
+    saveState(); updateStatusUI();
+    showToast(state.settings.speakerOn ? 'Đã bật loa đọc' : 'Đã tắt loa đọc');
+  });
+
+  const toggleInternet = () => {
+    state.settings.internetOn = !state.settings.internetOn;
+    saveState(); updateStatusUI();
+    showToast(state.settings.internetOn ? 'Đã bật kết nối Internet' : 'Đã tắt Internet (Offline)');
+  };
+  el.toggleInternetBtn.addEventListener('click', toggleInternet);
+  el.internetSwitch.addEventListener('change', () => {
+    state.settings.internetOn = el.internetSwitch.checked;
+    saveState(); updateStatusUI();
+    showToast(state.settings.internetOn ? 'Đã bật kết nối Internet' : 'Đã tắt Internet (Offline)');
+  });
+
+  el.volDownBtn.addEventListener('click', () => adjustVolume(-10));
+  el.volUpBtn.addEventListener('click', () => adjustVolume(10));
+  el.volumeSlider.addEventListener('input', () => {
+    state.settings.volume = Number(el.volumeSlider.value);
+    if (state.settings.volume > 0) state.settings.speakerOn = true;
+    saveState(); updateStatusUI();
+  });
+  el.rateSlider.addEventListener('input', () => {
+    state.settings.rate = Number(el.rateSlider.value);
+    saveState(); updateStatusUI();
+  });
+  el.voiceSelect.addEventListener('change', () => {
+    state.settings.voiceURI = el.voiceSelect.value;
+    saveState();
+  });
+  el.testVoiceBtn.addEventListener('click', () => {
+    state.settings.speakerOn = true;
+    if (state.settings.volume === 0) state.settings.volume = 70;
+    updateStatusUI();
+    speakText('Xin chào! Tôi là Jarvis Mini, loa đang hoạt động rất tốt.', 'happy');
+  });
+
+  el.quickAskForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = el.quickAskInput.value.trim();
+    if (!val) return;
+    el.quickAskInput.value = '';
+    handleUserMessage(val, 'text');
+  });
+  el.openChatsShortcut.addEventListener('click', () => {
+    state.chatView = 'detail';
+    switchTab('chats');
+  });
+
+  el.emotionGrid.querySelectorAll('.emo-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.manualEmotion = true;
+      setEmotion(btn.dataset.emo);
+      showToast(`Biểu cảm: ${EMOTION_LABELS[btn.dataset.emo]}`);
+    });
+  });
+  el.autoEmotionBtn.addEventListener('click', () => {
+    state.manualEmotion = false;
+    setEmotion('neutral');
+    showToast('Đã bật biểu cảm tự động theo hội thoại');
+  });
+
+  // Chats Tab
+  el.newTopicBtn.addEventListener('click', () => createNewTopic(true));
+  el.clearTopicsBtn.addEventListener('click', () => {
+    confirmInline(el.clearTopicsBtn, 'clear_topics', 'Chắc chắn?', () => {
+      const fresh = createWelcomeTopic();
+      state.topics = [fresh];
+      state.activeTopicId = fresh.id;
+      state.chatView = 'list';
+      saveState();
+      renderChatTab();
+      showToast('Đã xóa toàn bộ các mục trò chuyện');
+    });
+  });
+  el.backToTopicsBtn.addEventListener('click', () => {
+    state.chatView = 'list';
+    renderChatTab();
+  });
+  el.activeTopicTitle.addEventListener('change', () => {
+    const t = getActiveTopic();
+    const next = el.activeTopicTitle.value.trim();
+    if (next) {
+      t.title = next;
+      t.updatedAt = Date.now();
+      saveState();
+      renderTopicsList();
+    }
+  });
+  el.deleteActiveTopicBtn.addEventListener('click', () => {
+    deleteTopic(state.activeTopicId);
+  });
+  el.chatSendForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = el.chatInput.value.trim();
+    if (!val) return;
+    el.chatInput.value = '';
+    handleUserMessage(val, 'text');
+  });
+
+  // Memory Tab
+  el.addFilesBtn.addEventListener('click', () => el.filePicker.click());
+  el.addFolderBtn.addEventListener('click', pickFolderWithSync);
+  el.syncFolderBtn.addEventListener('click', syncSavedFolders);
+  el.filePicker.addEventListener('change', (e) => {
+    ingestFileList(e.target.files, 'Tệp điện thoại');
+    e.target.value = '';
+  });
+  el.folderPicker.addEventListener('change', (e) => {
+    ingestFileList(e.target.files, 'Thư mục điện thoại');
+    e.target.value = '';
+  });
+
+  el.addNoteToggleBtn.addEventListener('click', () => {
+    el.noteForm.hidden = !el.noteForm.hidden;
+    if (!el.noteForm.hidden) el.noteTitleInput.focus();
+  });
+  el.cancelNoteBtn.addEventListener('click', () => { el.noteForm.hidden = true; });
+  el.noteForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const folder = el.noteFolderInput.value.trim() || 'Ghi chú cá nhân';
+    const title = el.noteTitleInput.value.trim();
+    const content = el.noteContentInput.value.trim();
+    if (!title || !content) return;
+    await dbPut(STORE_FILES, {
+      id: 'note_' + Date.now(),
+      name: title,
+      folder,
+      kind: 'note',
+      mime: 'text/plain',
+      size: content.length,
+      content,
+      enabled: true,
+      updatedAt: Date.now()
+    });
+    el.noteTitleInput.value = '';
+    el.noteContentInput.value = '';
+    el.noteForm.hidden = true;
+    await loadMemoryItems();
+    setEmotion('happy', true, 1600);
+    showToast('Đã lưu ghi chú vào bộ nhớ bot!');
+  });
+
+  el.memorySearchInput.addEventListener('input', renderMemoryList);
+  el.clearMemoryBtn.addEventListener('click', () => {
+    confirmInline(el.clearMemoryBtn, 'clear_memory', 'Chắc chắn?', async () => {
+      await dbClear(STORE_FILES);
+      await dbClear(STORE_HANDLES);
+      el.memoryPreview.hidden = true;
+      await loadMemoryItems();
+      showToast('Đã xóa toàn bộ bộ nhớ điện thoại đã lưu');
+    });
+  });
+  el.closePreviewBtn.addEventListener('click', () => { el.memoryPreview.hidden = true; });
+
+  // Web & Export Tab
+  el.wikiSwitch.addEventListener('change', () => {
+    state.settings.wikiOn = el.wikiSwitch.checked;
+    saveState();
+  });
+  el.weatherSwitch.addEventListener('change', () => {
+    state.settings.weatherOn = el.weatherSwitch.checked;
+    saveState();
+  });
+  el.citySelect.addEventListener('change', () => {
+    state.settings.city = el.citySelect.value;
+    saveState();
+  });
+
+  el.sourceForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const url = el.sourceInput.value.trim();
+    if (!url) return;
+    state.settings.customSources = state.settings.customSources || [];
+    state.settings.customSources.push(url);
+    el.sourceInput.value = '';
+    saveState();
+    renderCustomSources();
+    showToast('Đã thêm nguồn thông tin web');
+  });
+
+  el.aiProviderSelect.addEventListener('change', () => {
+    state.settings.aiProvider = el.aiProviderSelect.value;
+    el.aiConfigFields.hidden = state.settings.aiProvider === 'local';
+    saveState();
+  });
+  el.saveAiBtn.addEventListener('click', () => {
+    state.settings.aiEndpoint = el.aiEndpointInput.value.trim();
+    state.settings.aiModel = el.aiModelInput.value.trim();
+    state.settings.aiKey = el.aiKeyInput.value.trim();
+    saveState();
+    showToast('Đã lưu cấu hình AI trên máy này');
+  });
+  el.clearAiBtn.addEventListener('click', () => {
+    state.settings.aiKey = '';
+    el.aiKeyInput.value = '';
+    saveState();
+    showToast('Đã xóa API Key');
+  });
+
+  el.installPwaBtn.addEventListener('click', triggerInstallPWA);
+  el.exportHtmlBtn.addEventListener('click', exportStandaloneHTML);
+  el.exportBackupBtn.addEventListener('click', exportBackupJSON);
+  el.importBackupBtn.addEventListener('click', () => el.importBackupInput.click());
+  el.importBackupInput.addEventListener('change', (e) => {
+    importBackupJSON(e.target.files[0]);
+    e.target.value = '';
+  });
+
+  // Keyboard Escape closes drawer
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !el.settingsDrawer.hidden) closeDrawer();
+  });
+
+  // ==================== INIT & SERVICE WORKER ====================
+  updateStatusUI();
+  loadMemoryItems();
+  renderChatTab();
+  renderCustomSources();
+
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+})();
+
+</script>
+</body>
+</html>
