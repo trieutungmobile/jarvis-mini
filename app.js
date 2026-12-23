@@ -729,7 +729,24 @@
     window.speechSynthesis.onvoiceschanged = populateVoices;
   }
 
+  let speakTimer = null;
+  let speakGuardTimer = null;
+  let ttsUnlocked = false;
+
+  function unlockTTS() {
+    if (ttsUnlocked || !('speechSynthesis' in window)) return;
+    ttsUnlocked = true;
+    try {
+      const warm = new SpeechSynthesisUtterance(' ');
+      warm.volume = 0;
+      warm.rate = 2;
+      window.speechSynthesis.speak(warm);
+    } catch (_) {}
+  }
+
   function stopSpeaking() {
+    clearTimeout(speakTimer);
+    clearTimeout(speakGuardTimer);
     if ('speechSynthesis' in window) {
       try { window.speechSynthesis.cancel(); } catch (_) {}
     }
@@ -741,39 +758,62 @@
     if (!state.settings.speakerOn || state.settings.volume <= 0 || !('speechSynthesis' in window)) {
       return;
     }
+    clearTimeout(speakTimer);
+    clearTimeout(speakGuardTimer);
+    const clean = String(text || '').replace(/[*_#`~>]/g, '').replace(/\s+/g, ' ').trim();
+    if (!clean) return;
+
     try {
-      window.speechSynthesis.cancel();
-      const clean = String(text || '').replace(/[*_#`~>]/g, '').replace(/\s+/g, ' ').trim();
-      if (!clean) return;
-      const utter = new SpeechSynthesisUtterance(clean.slice(0, 500));
-      utter.lang = 'vi-VN';
-      utter.volume = Math.max(0, Math.min(1, state.settings.volume / 100));
-      utter.rate = Math.max(0.7, Math.min(1.5, Number(state.settings.rate) || 1));
+      if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+        window.speechSynthesis.cancel();
+      }
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+      }
+    } catch (_) {}
 
-      let voice = cachedVoices.find(v => v.voiceURI === state.settings.voiceURI);
-      if (!voice) voice = cachedVoices.find(v => /vi[-_]?VN/i.test(v.lang)) || cachedVoices.find(v => /vi/i.test(v.lang));
-      if (voice) utter.voice = voice;
+    // Small delay avoids Chrome/Android cancelling the newly queued utterance right after cancel()
+    speakTimer = setTimeout(() => {
+      try {
+        const utter = new SpeechSynthesisUtterance(clean.slice(0, 500));
+        utter.lang = 'vi-VN';
+        utter.volume = Math.max(0, Math.min(1, state.settings.volume / 100));
+        utter.rate = Math.max(0.7, Math.min(1.5, Number(state.settings.rate) || 1));
 
-      utter.onstart = () => {
-        state.speaking = true;
-        if (!state.manualEmotion) setEmotion('speaking');
-        updateStatusUI();
-      };
-      utter.onend = () => {
+        const voices = window.speechSynthesis.getVoices() || cachedVoices || [];
+        let voice = voices.find(v => v.voiceURI === state.settings.voiceURI);
+        if (!voice) voice = voices.find(v => /vi[-_]?VN/i.test(v.lang)) || voices.find(v => /vi/i.test(v.lang));
+        if (voice) utter.voice = voice;
+
+        utter.onstart = () => {
+          state.speaking = true;
+          if (!state.manualEmotion) setEmotion('speaking');
+          updateStatusUI();
+        };
+        const finishSpeak = () => {
+          clearTimeout(speakGuardTimer);
+          state.speaking = false;
+          if (!state.manualEmotion && !state.thinking) {
+            setEmotion(state.micActive ? 'listening' : afterEmo, afterEmo !== 'neutral', 2400);
+          }
+          updateStatusUI();
+        };
+        utter.onend = finishSpeak;
+        utter.onerror = finishSpeak;
+
+        // Safety fallback if mobile browser drops onend event
+        const estMs = Math.min(20000, Math.max(3500, clean.length * 85));
+        speakGuardTimer = setTimeout(() => {
+          if (state.speaking) finishSpeak();
+        }, estMs);
+
+        window.speechSynthesis.resume();
+        window.speechSynthesis.speak(utter);
+      } catch (_) {
         state.speaking = false;
-        if (!state.manualEmotion) {
-          setEmotion(state.micActive ? 'listening' : afterEmo, afterEmo !== 'neutral', 2400);
-        }
         updateStatusUI();
-      };
-      utter.onerror = () => {
-        state.speaking = false;
-        updateStatusUI();
-      };
-      window.speechSynthesis.speak(utter);
-    } catch (_) {
-      state.speaking = false;
-    }
+      }
+    }, 80);
   }
 
   function adjustVolume(delta) {
@@ -785,69 +825,27 @@
     showToast(`Âm lượng loa: ${next}%`);
   }
 
-  // ==================== MIC & AUDIO VISUALIZER ====================
+  // ==================== MIC & SPEECH RECOGNITION ====================
+  // Note: Do NOT open getUserMedia({ audio: true }) at the same time as SpeechRecognition,
+  // because Android Chrome locks the mic exclusively and causes SpeechRecognition to receive silence!
   let recognition = null;
-  let audioCtx = null;
-  let micStream = null;
-  let analyser = null;
-  let micAnimId = null;
+  let micStarting = false;
 
   function resetDotsTransform() {
     el.dotEls.forEach(d => { d.style.transform = ''; });
   }
 
-  async function startAudioVisualizer() {
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
-    try {
-      micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      audioCtx = new AC();
-      const source = audioCtx.createMediaStreamSource(micStream);
-      analyser = audioCtx.createAnalyser();
-      analyser.fftSize = 32;
-      source.connect(analyser);
-      const data = new Uint8Array(analyser.frequencyBinCount);
-
-      const tick = () => {
-        if (!state.micActive || !analyser) {
-          resetDotsTransform();
-          return;
-        }
-        analyser.getByteFrequencyData(data);
-        el.dotEls.forEach((dot, i) => {
-          const val = data[i % data.length] || 0;
-          const scale = 0.9 + (val / 255) * 2.2;
-          dot.style.transform = `scaleY(${scale.toFixed(2)})`;
-        });
-        micAnimId = requestAnimationFrame(tick);
-      };
-      micAnimId = requestAnimationFrame(tick);
-    } catch (_) {
-      // Visualizer optional; speech recognition handles its own error message
-    }
-  }
-
   function stopAudioVisualizer() {
-    if (micAnimId) cancelAnimationFrame(micAnimId);
-    micAnimId = null;
-    if (micStream) {
-      micStream.getTracks().forEach(t => t.stop());
-      micStream = null;
-    }
-    if (audioCtx) {
-      try { audioCtx.close(); } catch (_) {}
-      audioCtx = null;
-    }
-    analyser = null;
     resetDotsTransform();
   }
 
   function stopMic() {
     state.micActive = false;
+    micStarting = false;
     if (recognition) {
-      try { recognition.stop(); } catch (_) {}
+      const r = recognition;
       recognition = null;
+      try { r.stop(); } catch (_) {}
     }
     stopAudioVisualizer();
     if (!state.manualEmotion && !state.speaking && !state.thinking) setEmotion('neutral');
@@ -855,7 +853,10 @@
   }
 
   function startMic() {
+    if (micStarting) return;
+    unlockTTS();
     stopSpeaking();
+
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRec) {
       setStatusLine('Trình duyệt chưa hỗ trợ Mic nhận giọng nói — hãy gõ câu hỏi trong ⚙.');
@@ -863,40 +864,67 @@
       return;
     }
 
-    try {
-      recognition = new SpeechRec();
-      recognition.lang = 'vi-VN';
-      recognition.continuous = false;
-      recognition.interimResults = true;
-      recognition.maxAlternatives = 1;
+    if (recognition) {
+      try { recognition.abort(); } catch (_) {}
+      recognition = null;
+    }
 
-      recognition.onstart = () => {
+    let lastTranscript = '';
+    let handledResult = false;
+    let hadError = false;
+    micStarting = true;
+
+    try {
+      const rec = new SpeechRec();
+      recognition = rec;
+      rec.lang = 'vi-VN';
+      rec.continuous = false;
+      rec.interimResults = true;
+      rec.maxAlternatives = 1;
+
+      rec.onstart = () => {
+        micStarting = false;
         state.micActive = true;
         state.manualEmotion = false;
         setEmotion('listening');
         setStatusLine('Đang nghe bạn nói...');
         updateStatusUI();
-        startAudioVisualizer();
       };
 
-      recognition.onresult = (event) => {
-        let interim = '';
-        let finalText = '';
-        for (let i = event.resultIndex; i < event.results.length; i++) {
-          const transcript = event.results[i][0].transcript;
-          if (event.results[i].isFinal) finalText += transcript;
-          else interim += transcript;
+      rec.onspeechstart = () => {
+        setStatusLine('Đang nhận giọng nói...');
+      };
+
+      rec.onresult = (event) => {
+        let fullFinal = '';
+        let fullInterim = '';
+        for (let i = 0; i < event.results.length; i++) {
+          const seg = event.results[i];
+          const text = seg && seg[0] ? String(seg[0].transcript || '').trim() : '';
+          if (!text) continue;
+          if (seg.isFinal) fullFinal += (fullFinal ? ' ' : '') + text;
+          else fullInterim += (fullInterim ? ' ' : '') + text;
         }
-        if (interim) setStatusLine(`“${interim}”`);
-        if (finalText.trim()) {
-          handleUserMessage(finalText.trim(), 'mic');
+        const combined = (fullFinal + (fullInterim ? ' ' + fullInterim : '')).trim();
+        if (combined) {
+          lastTranscript = combined;
+          setStatusLine(`“${combined}”`);
+        }
+        if (fullFinal.trim() && !handledResult) {
+          handledResult = true;
+          const spoken = combined || fullFinal.trim();
+          state.micActive = false;
+          try { rec.stop(); } catch (_) {}
+          handleUserMessage(spoken, 'mic');
         }
       };
 
-      recognition.onerror = (event) => {
+      rec.onerror = (event) => {
+        micStarting = false;
+        hadError = true;
         const err = event.error || 'unknown';
         state.micActive = false;
-        stopAudioVisualizer();
+        if (err === 'aborted') return;
         if (err === 'not-allowed' || err === 'service-not-allowed') {
           const hint = location.protocol === 'content:' || location.protocol === 'file:'
             ? 'Lỗi mic: not-allowed (hãy mở qua HTTPS hoặc localhost)'
@@ -905,25 +933,43 @@
           showToast('Chưa được cấp quyền Mic. Hãy kiểm tra cài đặt trình duyệt.');
         } else if (err === 'no-speech') {
           setStatusLine('Chưa nghe thấy giọng nói. Chạm đôi mắt để thử lại.');
+        } else if (err === 'network') {
+          setStatusLine('Nhận diện giọng nói cần mạng Internet.');
+          showToast('Không kết nối được dịch vụ nhận giọng nói.');
+        } else if (err === 'audio-capture') {
+          setStatusLine('Mic đang bị ứng dụng khác sử dụng hoặc chưa sẵn sàng.');
         } else {
           setStatusLine(`Lỗi mic: ${err}`);
         }
-        if (!state.manualEmotion) setEmotion('neutral');
+        if (!state.manualEmotion && !state.thinking && !state.speaking) setEmotion('neutral');
         updateStatusUI();
       };
 
-      recognition.onend = () => {
+      rec.onend = () => {
+        micStarting = false;
         state.micActive = false;
-        stopAudioVisualizer();
+        if (recognition === rec) recognition = null;
+
+        // Android Chrome often ends without marking the last interim result as isFinal!
+        if (!handledResult && lastTranscript.trim()) {
+          handledResult = true;
+          handleUserMessage(lastTranscript.trim(), 'mic');
+          return;
+        }
+        if (!handledResult && !hadError && !state.thinking && !state.speaking) {
+          setStatusLine('Chưa nghe rõ câu hỏi — chạm đôi mắt để nói lại hoặc gõ trong ⚙.');
+        }
         if (!state.thinking && !state.speaking && !state.manualEmotion) {
           setEmotion('neutral');
         }
         updateStatusUI();
       };
 
-      recognition.start();
+      rec.start();
     } catch (e) {
+      micStarting = false;
       state.micActive = false;
+      recognition = null;
       setStatusLine('Không thể bật mic: ' + (e.message || 'unknown'));
       updateStatusUI();
     }
@@ -1986,6 +2032,7 @@
     saveState();
   });
   el.testVoiceBtn.addEventListener('click', () => {
+    unlockTTS();
     state.settings.speakerOn = true;
     if (state.settings.volume === 0) state.settings.volume = 70;
     updateStatusUI();
@@ -1994,6 +2041,7 @@
 
   el.quickAskForm.addEventListener('submit', (e) => {
     e.preventDefault();
+    unlockTTS();
     const val = el.quickAskInput.value.trim();
     if (!val) return;
     el.quickAskInput.value = '';
@@ -2049,6 +2097,7 @@
   });
   el.chatSendForm.addEventListener('submit', (e) => {
     e.preventDefault();
+    unlockTTS();
     const val = el.chatInput.value.trim();
     if (!val) return;
     el.chatInput.value = '';

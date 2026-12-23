@@ -470,6 +470,19 @@ body.emotion-speaking .voice-dots .dot:nth-child(7) { animation-delay: 0.04s; }
 
 body.emotion-listening .voice-dots .dot {
   border-radius: 999px;
+  animation: dotListen 0.72s ease-in-out infinite alternate;
+}
+body.emotion-listening .voice-dots .dot:nth-child(1) { animation-delay: 0.00s; }
+body.emotion-listening .voice-dots .dot:nth-child(2) { animation-delay: 0.11s; }
+body.emotion-listening .voice-dots .dot:nth-child(3) { animation-delay: 0.22s; }
+body.emotion-listening .voice-dots .dot:nth-child(4) { animation-delay: 0.33s; }
+body.emotion-listening .voice-dots .dot:nth-child(5) { animation-delay: 0.22s; }
+body.emotion-listening .voice-dots .dot:nth-child(6) { animation-delay: 0.11s; }
+body.emotion-listening .voice-dots .dot:nth-child(7) { animation-delay: 0.00s; }
+
+@keyframes dotListen {
+  from { transform: scaleY(0.9); opacity: 0.65; }
+  to { transform: scaleY(2.4); opacity: 1; }
 }
 
 .emotion-badge {

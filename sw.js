@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jarvis-mini-v1.0.0';
+const CACHE_NAME = 'jarvis-mini-v1.1.0';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -35,32 +35,18 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-  // Only cache same-origin app shell files; pass external API requests straight through
-  if (url.origin !== self.location.origin) {
-    return;
-  }
+  if (url.origin !== self.location.origin) return;
 
+  // Network-first so app updates arrive immediately on phone, falling back to cache offline
   event.respondWith(
-    caches.match(req).then((cached) => {
-      if (cached) {
-        fetch(req)
-          .then((res) => {
-            if (res && res.ok) {
-              caches.open(CACHE_NAME).then((cache) => cache.put(req, res));
-            }
-          })
-          .catch(() => {});
-        return cached;
-      }
-      return fetch(req)
-        .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
-          }
-          return res;
-        })
-        .catch(() => caches.match('./index.html'));
-    })
+    fetch(req)
+      .then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+        }
+        return res;
+      })
+      .catch(() => caches.match(req).then((cached) => cached || caches.match('./index.html')))
   );
 });
